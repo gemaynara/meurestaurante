@@ -67,11 +67,11 @@
                                                 </button>
                                             @endif
 
-                                            <button type="button" data-remote="{{route('users.destroy', $user->id)}}"
-                                                    data-id="{{$user->id}}"
-                                                    class="btn btn-outline-secondary btn-rounded btn-icon btn-sm delete">
-                                                <i class="ti-trash text-danger"></i>
-                                            </button>
+{{--                                            <button type="button" data-remote="{{route('users.destroy', $user->id)}}"--}}
+{{--                                                    data-id="{{$user->id}}"--}}
+{{--                                                    class="btn btn-outline-secondary btn-rounded btn-icon btn-sm delete">--}}
+{{--                                                <i class="ti-trash text-danger"></i>--}}
+{{--                                            </button>--}}
                                         </td>
                                     </tr>
 
