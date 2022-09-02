@@ -45,7 +45,6 @@ class ParametrosEmpresaController extends Controller
             EmpresaParametros::where('empresa_id', $id)
                 ->update([
                     'gorjeta' => $data['gorjeta'],
-                    'taxa_entrega' => $data['taxa_entrega'],
                     'slug' => Str::slug($data['razao_social'])
                 ]);
 

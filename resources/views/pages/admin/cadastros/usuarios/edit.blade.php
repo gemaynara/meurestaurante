@@ -75,9 +75,12 @@
                                                     multiple name="roles[]">
                                                 <option>Selecione</option>
                                                 @foreach($roles as $key=>$value)
-                                                    <option
-                                                        value="{{$key}}" {{ in_array($key, $userRole) ? 'selected': ''}}>{{$value}}</option>
-                                                @endforeach
+                                                    @if($key != 'Super Admin')
+                                                        <option
+                                                            value="{{$key}}" {{ in_array($key, $userRole) ? 'selected': ''}}>{{$value}}</option>
+
+                                                    @endif
+                                                 @endforeach
                                             </select>
                                         </div>
                                     </div>
