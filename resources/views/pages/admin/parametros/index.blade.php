@@ -122,15 +122,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-group row">
-                                        <label class="col-sm-3 col-form-label">Valor Taxa de Entrega</label>
-                                        <div class="col-sm-9">
-                                            <input type="text" class="form-control valor" name="taxa_entrega"
-                                                   value="{{$empresa->parametros->taxa_entrega}}" >
-                                        </div>
-                                    </div>
-                                </div>
 
 
                             </div>

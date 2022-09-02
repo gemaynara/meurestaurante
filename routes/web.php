@@ -14,29 +14,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 
-//Route::group(['prefix' => 'app'], function () {
-//    Route::get('{slug}/login', [\App\Http\Controllers\App\LoginController::class, 'login'])->name('app.login');
-//    Route::post('post-login', [\App\Http\Controllers\App\LoginController::class, 'postLogin'])->name('app.post-login');
-//    Route::get('{slug}/register', [\App\Http\Controllers\App\LoginController::class, 'register'])->name('app.register');
-//    Route::post('post-register', [\App\Http\Controllers\App\LoginController::class, 'postRegistration'])->name('app.post-register');
-//    Route::get('{slug}/pages', [\App\Http\Controllers\App\AppController::class, 'menu'])->name('app.pages');
-//    Route::get('{slug}/principal', [\App\Http\Controllers\App\AppController::class, 'index'])->name('app.home');
-//    Route::get('{slug}/ver-pedido', [\App\Http\Controllers\App\AppController::class, 'verPedido'])->name('app.ver-pedido');
-//    Route::get('/produto/{id}', [\App\Http\Controllers\App\AppController::class, 'verProduto'])->name('detalhe.produto');
-//    Route::post('/add-produto-carrinho', [\App\Http\Controllers\App\AppController::class, 'addProduto'])->name('add.produto');
-//    Route::post('/remove-item/{id}', [\App\Http\Controllers\App\AppController::class, 'removeItem'])->name('remove.item');
-//    Route::post('/checkout', [\App\Http\Controllers\App\AppController::class, 'checkoutStep1'])->name('app.checkout');
-//    Route::post('/checkout/step2', [\App\Http\Controllers\App\AppController::class, 'checkoutStep2'])->name('app.checkout-step2');
-//});
-Route::get('/menu/{slug}', [\App\Http\Controllers\DashboardController::class, 'viewMenu'])->name('cardapio-online');
 
-Route::group(['prefix' => 'delivery'], function () {
-    Route::get('home', [\App\Http\Controllers\Delivery\HomeController::class, 'index'])->name('delivery.home');
-    Route::get('login', [\App\Http\Controllers\Delivery\LoginController::class, 'index'])->name('delivery.login');
-    Route::get('cadastro', [\App\Http\Controllers\Delivery\CadastroController::class, 'index'])->name('delivery.cadastro');
-    Route::get('carrinho', [\App\Http\Controllers\Delivery\CarrinhoController::class, 'index'])->name('delivery.carrinho');
-    Route::get('perfil', [\App\Http\Controllers\Delivery\PerfilController::class, 'index'])->name('delivery.perfil');
-});
+Route::get('/menu/{slug}', [\App\Http\Controllers\DashboardController::class, 'viewMenu'])->name('cardapio-online');
 
 Route::group(['middleware' => ['guest']], function () {
 

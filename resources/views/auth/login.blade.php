@@ -40,7 +40,7 @@
                         {{--                                        Keep me signed in--}}
                         {{--                                    </label>--}}
                     </div>
-                    <a href="#" class="auth-link text-black">Esqueci minha senha</a>
+{{--                    <a href="#" class="auth-link text-black">Esqueci minha senha</a>--}}
                 </div>
 
                 {{--                            <div class="text-center mt-4 fw-light">--}}
