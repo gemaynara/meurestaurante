@@ -19,7 +19,9 @@
     </tr>
     <tr>
         <th colspan="3">
+            @if(!is_null($pedido->mesas))
             Mesa: {{$pedido->mesas->codigo}} <br/>
+            @endif
             <p>Nº Pessoas na mesa: {{$pedido->numero_pessoas}}</p>
         </th>
     </tr>

@@ -67,7 +67,8 @@ class PedidoService
     {
         return Pedido::query()
             ->firstOrCreate(
-                ['empresa_id' => $data['empresa_id'], 'mesa_id' => $data['mesa_id'],
+                ['empresa_id' => $data['empresa_id'],
+                    'mesa_id' => $data['mesa_id'],
                     'tipo_pedido' => 'salao', 'status_pedido' => 'Comanda Aberta'],
                 ['empresa_id' => $data['empresa_id'],
                     'mesa_id' => $data['mesa_id'],
@@ -77,6 +78,20 @@ class PedidoService
                     'numero_pessoas' => $data['numero_pessoas'],
                     'numero_pedido' => Helper::generateNumber(4),
                     'status_pedido' => 'Comanda Aberta'
+                ]);
+    }
+
+    public static function createPedidoDireto($data)
+    {
+        return Pedido::query()->create(
+                ['empresa_id' => $data['empresa_id'],
+                    'mesa_id' => null,
+                    'nome' => null,
+                    'tipo_pedido' => 0,
+                    'operador_id' => auth()->user()->id,
+                    'numero_pessoas' => 1,
+                    'numero_pedido' => Helper::generateNumber(4),
+                    'status_pedido' => 'Iniciando Pedido'
                 ]);
     }
 

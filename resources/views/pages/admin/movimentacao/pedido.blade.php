@@ -108,7 +108,7 @@
                                         </h6>
                                         <p class="text-muted mb-4">
                                             <i class="ti-time"></i>
-                                            {{$mov->created_at->diffForHumans(now())}}
+                                            {{$mov->created_at->longRelativeDiffForHumans(now())}}
                                         </p>
                                     </li>
                                     <?php $saldo_pago += $mov->valor_pago ?>

@@ -9,6 +9,10 @@
                             <h3 class="text-right my-5">Pedido #{{$pedido->numero_pedido}}</h3>
                             <h3 class="text-right my-5">
                                 Mesa {{!is_null($pedido->mesas) ? $pedido->mesas->codigo: '-'}}</h3>
+                            <h3 class="text-right my-5">
+                                Cliente {{!is_null($pedido->nome) ? $pedido->nome: '-'}}</h3>
+
+
                             <hr>
                         </div>
                         <div class="container-fluid d-flex justify-content-between">

@@ -23,13 +23,14 @@ class CardapioController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response
      */
     public function index()
     {
         $cardapios = Cardapio::query()
             ->where('empresa_id', auth()->user()->empresa->id)
             ->get();
+
         return view('pages.admin.cardapio.cardapio.index', compact('cardapios'));
     }
 

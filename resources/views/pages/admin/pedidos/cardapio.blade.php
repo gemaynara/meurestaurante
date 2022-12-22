@@ -59,7 +59,7 @@
                         </a>
                         <h4 class="card-title">Comanda Núm.{{$pedido->numero_pedido}}</h4>
                         <p>{{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}}</p>
-                        <span>Mesa {{$pedido->mesas->codigo}}</span>
+                        <span>Mesa {{isset($pedido->mesas)? $pedido->mesas->codigo: '-'}}</span>
                         <div class="table-responsive table-sm mt-2">
                             <table class="table">
                                 <thead>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PedidoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -82,21 +83,25 @@ Route::group(['middleware' => ['auth']], function () {
     });
 
     Route::group(['prefix' => 'pedidos'], function () {
-        Route::get('imprimir-comanda/{id}', [App\Http\Controllers\PedidoController::class, 'imprimirComanda'])->name('pedidos.comanda');
-        Route::get('imprimir-cupom/{id}', [App\Http\Controllers\PedidoController::class, 'imprimirCupom'])->name('pedidos.cupom');
-        Route::get('lista-mesas', [App\Http\Controllers\PedidoController::class, 'listaMesas'])->name('pedidos.mesas');
-        Route::get('todos-pedidos', [App\Http\Controllers\PedidoController::class, 'pedidos'])->name('pedidos.lista');
-        Route::get('recebidos', [App\Http\Controllers\PedidoController::class, 'pedidosRecebidos'])->name('pedidos.recebidos');
-        Route::get('encerrados', [App\Http\Controllers\PedidoController::class, 'pedidosFinalizados'])->name('pedidos.encerrados');
-        Route::get('pdv', [App\Http\Controllers\PedidoController::class, 'pagamentoPedidos'])->name('pedidos.pdv');
-        Route::get('show/{id}', [App\Http\Controllers\PedidoController::class, 'verPedido'])->name('pedidos.show');
-        Route::post('abrir-comanda', [App\Http\Controllers\PedidoController::class, 'abrirComanda'])->name('pedidos.abrir-comanda');
-        Route::post('add-item', [App\Http\Controllers\PedidoController::class, 'addItem'])->name('pedidos.add-item');
-        Route::post('edit-item', [App\Http\Controllers\PedidoController::class, 'editItem'])->name('pedidos.edit-item');
-        Route::delete('remove-item/{id}', [App\Http\Controllers\PedidoController::class, 'removeItem'])->name('pedidos.remove-item');
-        Route::post('enviar-pedido', [App\Http\Controllers\PedidoController::class, 'enviarPedido'])->name('pedidos.enviar-pedido');
-        Route::post('cancelar-comanda', [App\Http\Controllers\PedidoController::class, 'cancelarComanda'])->name('pedidos.cancelar-comanda');
-        Route::post('encerrar-pedido', [App\Http\Controllers\PedidoController::class, 'encerrarPedido'])->name('pedidos.encerrar-pedido');
+        Route::get('imprimir-comanda/{id}', [PedidoController::class, 'imprimirComanda'])->name('pedidos.comanda');
+        Route::get('imprimir-cupom/{id}', [PedidoController::class, 'imprimirCupom'])->name('pedidos.cupom');
+        Route::get('lista-mesas', [PedidoController::class, 'listaMesas'])->name('pedidos.mesas');
+        Route::get('pedido-manual', [PedidoController::class, 'pedidoManual'])->name('pedidos.pedido-manual');
+        Route::get('todos-pedidos', [PedidoController::class, 'pedidos'])->name('pedidos.lista');
+        Route::get('recebidos', [PedidoController::class, 'pedidosRecebidos'])->name('pedidos.recebidos');
+        Route::get('encerrados', [PedidoController::class, 'pedidosFinalizados'])->name('pedidos.encerrados');
+        Route::get('pdv', [PedidoController::class, 'pagamentoPedidos'])->name('pedidos.pdv');
+        Route::get('show/{id}', [PedidoController::class, 'verPedido'])->name('pedidos.show');
+        Route::post('abrir-comanda', [PedidoController::class, 'abrirComanda'])->name('pedidos.abrir-comanda');
+        Route::post('add-item', [PedidoController::class, 'addItem'])->name('pedidos.add-item');
+        Route::post('edit-item', [PedidoController::class, 'editItem'])->name('pedidos.edit-item');
+        Route::delete('remove-item/{id}', [PedidoController::class, 'removeItem'])->name('pedidos.remove-item');
+        Route::post('enviar-pedido', [PedidoController::class, 'enviarPedido'])->name('pedidos.enviar-pedido');
+        Route::post('cancelar-comanda', [PedidoController::class, 'cancelarComanda'])->name('pedidos.cancelar-comanda');
+        Route::post('encerrar-pedido', [PedidoController::class, 'encerrarPedido'])->name('pedidos.encerrar-pedido');
+        Route::get('pedido-manual', [PedidoController::class, 'pedidoManual'])->name('pedidos.pedido-manual');
+        Route::get('pedido-direto/{id}', [PedidoController::class, 'pedidoDireto'])->name('pedidos.pedido-direto');
+
     });
 
     Route::group(['prefix' => 'producao'], function () {

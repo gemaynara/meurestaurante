@@ -72,8 +72,8 @@
                     </a>
                     <div class="collapse" id="form-elements">
                         <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a>
-                            </li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.pedido-manual')}}">Pedido Balcão/Retirada</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.recebidos')}}">Pedidos
                                     Recebidos</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista')}}">Todos os
@@ -92,10 +92,10 @@
                     </a>
                     <div class="collapse" id="charts">
                         <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'mesa')}}">Pedidos
-                                    Salão</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'delivery')}}">Pedidos
-                                    Entrega/Retirada</a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'caixa')}}">Pedidos Salão</a></li>--}}
+                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'cozinha')}}">Pedidos Recebidos</a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'delivery')}}">Pedidos--}}
+{{--                                    Entrega/Retirada</a></li>--}}
 
                         </ul>
                     </div>
@@ -125,7 +125,7 @@
             {{--              </ul>--}}
             {{--            </div>--}}
             {{--          </li>--}}
-            @can('delivery')
+{{--            @can('delivery')--}}
                 <li class="nav-item nav-category">entrega e retirada</li>
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="collapse" href="#delivery" aria-expanded="false"
@@ -142,7 +142,7 @@
                         </ul>
                     </div>
                 </li>
-            @endcan
+{{--            @endcan--}}
 
             @can('estoque')
                 <li class="nav-item nav-category">Controle de Estoque</li>

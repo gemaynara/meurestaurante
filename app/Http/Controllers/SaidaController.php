@@ -72,7 +72,7 @@ class SaidaController extends Controller
 
         } catch (Exception $e) {
             DB::rollBack();
-            Log::info('Ocorreu um erro ao salvar a saidal : ' . $e->getMessage());
+            Log::info('Ocorreu um erro ao salvar a saida : ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro ao registrar a saida ');
         }
     }
