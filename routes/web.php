@@ -98,9 +98,13 @@ Route::group(['middleware' => ['auth']], function () {
         Route::delete('remove-item/{id}', [PedidoController::class, 'removeItem'])->name('pedidos.remove-item');
         Route::post('enviar-pedido', [PedidoController::class, 'enviarPedido'])->name('pedidos.enviar-pedido');
         Route::post('cancelar-comanda', [PedidoController::class, 'cancelarComanda'])->name('pedidos.cancelar-comanda');
+        Route::post('excluir-comanda', [PedidoController::class, 'excluirComanda'])->name('pedidos.excluir-comanda');
         Route::post('encerrar-pedido', [PedidoController::class, 'encerrarPedido'])->name('pedidos.encerrar-pedido');
         Route::get('pedido-manual', [PedidoController::class, 'pedidoManual'])->name('pedidos.pedido-manual');
+        Route::get('lista-pedido-manual', [PedidoController::class, 'listaPedidosBalcao'])->name('pedidos.lista-pedido-direto');
         Route::get('pedido-direto/{id}', [PedidoController::class, 'pedidoDireto'])->name('pedidos.pedido-direto');
+        Route::get('relatorio-geral-pedidos', [PedidoController::class, 'getRelatorioPedidos'])->name('pedidos.rel-pedidos');
+        Route::post('relatorio-geral/pedidos-pdf', [PedidoController::class, 'pedidosPdf'])->name('pedidos.pedidos-pdf');
 
     });
 

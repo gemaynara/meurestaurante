@@ -72,7 +72,7 @@
                     </a>
                     <div class="collapse" id="form-elements">
                         <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.pedido-manual')}}">Pedido Balcão/Retirada</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista-pedido-direto')}}">Pedido Balcão/Retirada</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.recebidos')}}">Pedidos
                                     Recebidos</a></li>
@@ -232,8 +232,8 @@
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"><a class="nav-link" href="{{route('caixa.rel-resumo')}}">Resumo do
                                     Caixa</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('cardapio.rel-vendas')}}">Itens
-                                    Vendidos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('cardapio.rel-vendas')}}">Itens Vendidos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.rel-pedidos')}}">Vendas Realizadas</a></li>
                         </ul>
                     </div>
                 </li>

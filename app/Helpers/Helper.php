@@ -19,8 +19,10 @@ class Helper
 
         if (auth()->guest()) {
             return redirect()->route('app.home', $restaurante->slug);
-        } else if ($user->type == 'client') {
-            return redirect()->route('app.home', $restaurante->slug);
+        } else {
+            if ($user->type == 'client') {
+                return redirect()->route('app.home', $restaurante->slug);
+            }
         }
     }
 
@@ -41,7 +43,6 @@ class Helper
         }
 
         return false;
-
     }
 
     public static function generateNumber($lenght)
@@ -63,6 +64,18 @@ class Helper
         $taxa = app('restaurante')['parametros']['gorjeta'];
         $total = ($value) * ($taxa / 100);
         return number_format($total, 2);
+    }
+
+    public static function getTypeOrder($string)
+    {
+        switch ($string) {
+            case 'balcao':
+                return 'BALCÃO';
+            case 'retirada':
+                return 'RETIRADA';
+            default:
+                return strtoupper($string);
+        }
     }
 
 }

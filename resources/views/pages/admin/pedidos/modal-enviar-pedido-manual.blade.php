@@ -11,6 +11,7 @@
             <form action="{{route('pedidos.enviar-pedido')}}" method="post">
                 @csrf
                 <input type="hidden" name="numero_pedido" value="{{$pedido->numero_pedido}}"/>
+                <input type="hidden" name="redirect" value="true">
                 <div class="modal-body">
                     <div class="form-group">
                         <label for="recipient-name" class="col-form-label">Nome do Cliente:</label>

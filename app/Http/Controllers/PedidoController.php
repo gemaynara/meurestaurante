@@ -13,6 +13,8 @@ use App\Models\Movimentacao;
 use App\Models\Pedido;
 use App\Models\Produto;
 use App\Models\ProdutosPedido;
+use Barryvdh\DomPDF\Facade\Pdf as PDF;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -48,8 +50,18 @@ class PedidoController extends Controller
 //        return view('pages.admin.pedidos.pedido-manual', compact('produtos','pedido', 'cardapio'));
     }
 
-    public function pedidoDireto($id){
+    public function listaPedidosBalcao()
+    {
+        $pedidos = Pedido::with('mesas')
+            ->whereIn('tipo_pedido', ['balcao', 'retirada'])
+            ->orderByDesc('id')
+            ->get();
 
+        return view('pages.admin.pedidos.lista-pedidos-manual', compact('pedidos'));
+    }
+
+    public function pedidoDireto($id)
+    {
         $empresa = auth()->user()->empresa->id;
         $categorias = CategoriaCardapio::where('empresa_id', $empresa)->get();
 
@@ -95,7 +107,7 @@ class PedidoController extends Controller
             CardapioService::addItem($data);
 
             $pedido->update(['status_pedido' => 'Comanda aberta']);
-            if ($pedido->mesas != null){
+            if ($pedido->mesas != null) {
                 $pedido->mesas->update(['situacao' => 'Comanda Aberta']);
             }
 
@@ -108,7 +120,6 @@ class PedidoController extends Controller
             return redirect()->back()->with('success', 'Produto Inserido com sucesso')
                 ->with('pedido', $pedido)->with('categorias', $categorias)
                 ->with('produtos', $produtos);
-
         } catch (\Exception $e) {
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro ao inserir.');
@@ -172,17 +183,20 @@ class PedidoController extends Controller
     public function enviarPedido(Request $request)
     {
         try {
-            $data = $request->except('_token');
+            $data = $request->except('_token', 'redirect');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = Pedido::query()->with('detalhes', 'mesas')
                 ->where('numero_pedido', $data['numero_pedido'])
                 ->first();
 
-            $pedido->update(['nome'=> $data['nome'], 'tipo_pedido'=>$data['tipo_pedido']]);
+            $pedido->update(['nome' => $data['nome'], 'tipo_pedido' => $data['tipo_pedido']]);
             $pedido->detalhes()->where('enviado', 'N')->update(['enviado' => 'S']);
             $pedido->mesas()->update(['situacao' => 'Pedido em Produção']);
             $pedido->update(['status_pedido' => 'Em Produção']);
 
+            if (isset($request->redirect)) {
+                return redirect()->route('movimentacao.pagar-pedido', $pedido->id);
+            }
             return redirect()->route('pedidos.mesas')->with('success', 'Pedido enviado para produção');
         } catch (\Exception $e) {
             Log::info('Ocorreu um erro: ' . $e->getMessage());
@@ -208,6 +222,32 @@ class PedidoController extends Controller
         } catch (\Exception $e) {
             Log::info('Ocorreu um erro: ' . $e->getMessage());
 //            return redirect()->route('pedidos.mesas')->with('error', 'Ocorreu um erro ao cancelar pedido.');
+        }
+    }
+
+    public function excluirComanda(Request $request)
+    {
+        try {
+            $data = $request->except('_token');
+            $data['empresa_id'] = auth()->user()->empresa->id;
+
+            $pedido = Pedido::query()->with('detalhes', 'mesas')
+                ->where('id', $data['id'])
+                ->first();
+
+            $pedido->detalhes()->delete();
+//            if (isset($pedido->mesas)) {
+//                $pedido->mesas()->update(['situacao' => 'Livre']);
+//            }
+
+            $pedido->delete();
+            return redirect()->route('pedidos.lista-pedido-direto')->with('success', 'Comanda Cancelada com Sucesso!');
+        } catch (\Exception $e) {
+            Log::info('Ocorreu um erro: ' . $e->getMessage());
+            return redirect()->route('pedidos.lista-pedido-direto')->with(
+                'error',
+                'Ocorreu um erro ao cancelar pedido.'
+            );
         }
     }
 
@@ -314,5 +354,42 @@ class PedidoController extends Controller
             ->get();
 
         return view('prints.cupom', compact('pedido', 'movimentacoes'));
+    }
+
+    public function getRelatorioPedidos()
+    {
+        return view('pages.admin.pedidos.relatorio-pedidos');
+    }
+
+    public function pedidosPdf(Request $request)
+    {
+
+        $inicial = $request->data_inicial;
+        $final = $request->data_final;
+
+        if (strtotime($final) < strtotime($inicial)) {
+            return back()->with('warning', 'Período inválido. Tente novamente');
+        }
+
+        $pedidos = Pedido::query()
+            ->whereDate('pedidos.created_at', '>=', $inicial)
+            ->whereDate('pedidos.created_at', '<=', $final)
+            ->where('pedidos.empresa_id', auth()->user()->empresa->id)
+            ->select("tipo_pedido", DB::raw("SUM(total) as vl_total")
+            )
+            ->groupBy("tipo_pedido")
+            ->orderBy('tipo_pedido', 'asc')
+            ->whereIn('pedidos.status_pedido', ['Pedido Finalizado'])
+            ->get();
+
+        $pdf = PDF::loadView('reports.pdf.pedidos-tipo', compact('pedidos', 'inicial', 'final'))
+            ->setPaper('a4', 'portrait');
+
+//        return $pdf->stream('invoice.pdf');
+        return $pdf->download("vendas-pedidod-" .
+            Carbon::parse($inicial)->format('d-m-Y') . " a ". Carbon::parse($final)->format('d-m-Y') .
+            ".pdf");
+
+
     }
 }

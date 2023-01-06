@@ -8,9 +8,8 @@
                         <div class="container-fluid">
                             <h3 class="text-right my-5">Pedido #{{$pedido->numero_pedido}}</h3>
                             <h3 class="text-right my-5">
-                                Mesa {{!is_null($pedido->mesas) ? $pedido->mesas->codigo: '-'}}</h3>
-                            <h3 class="text-right my-5">
-                                Cliente {{!is_null($pedido->nome) ? $pedido->nome: '-'}}</h3>
+                                {{!is_null($pedido->mesas) ? 'Mesa: '.$pedido->mesas->codigo: ''}}
+                            {{!is_null($pedido->nome) ? 'Cliente: '.$pedido->nome: ''}}</h3>
 
 
                             <hr>
@@ -18,6 +17,7 @@
                         <div class="container-fluid d-flex justify-content-between">
                             <div class="col-lg-6 ps-0">
                                 <p class="mt-6 mb-2"><b>Situação Pedido:</b> {{$pedido->status_pedido}}</p>
+                                <p class="mt-6 mb-2"><b>Tipo Pedido:</b> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</p>
                                 {{--                                <p>104,<br>Minare SK,<br>Canada, K1A 0G9.</p>--}}
                             </div>
                             <div class="col-lg-6 pr-0">

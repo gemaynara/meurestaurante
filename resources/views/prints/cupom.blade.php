@@ -12,7 +12,13 @@
 <table class="printer-ticket">
     <thead>
     <tr>
-        <th class="title" colspan="3">{{app('restaurante')['razao_social']}}</th>
+        <th class="title" colspan="3">{{app('restaurante')['razao_social']}} <br/>
+            <small>
+                {{app('restaurante')['endereco']}} - {{app('restaurante')['bairro']}} - CEP: {{app('restaurante')['cep']}}
+                <br>
+                {{app('restaurante')['cidade']}} - {{app('restaurante')['estado']}}
+            </small>
+        </th>
     </tr>
     <tr>
         <th colspan="3"> {{\Carbon\Carbon::parse($pedido->created_at)->format("d/m/Y H:i:s")}}</th>
@@ -20,9 +26,11 @@
     <tr>
         <th colspan="3">
             @if(!is_null($pedido->mesas))
-            Mesa: {{$pedido->mesas->codigo}} <br/>
+                Mesa: {{$pedido->mesas->codigo}} <br/>
             @endif
+            {{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}} <br/>
             <p>Nº Pessoas na mesa: {{$pedido->numero_pessoas}}</p>
+            <strong> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</strong>
         </th>
     </tr>
     <tr>
