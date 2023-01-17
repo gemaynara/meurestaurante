@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Empresa;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,6 +29,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // for heroku
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
+
         Blade::directive('money', function ($money) {
             return 'R$ ' . "<?php echo number_format($money, 2, ',', '.'); ?>";
         });
