@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PedidoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,32 +14,25 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::group(['prefix' => 'app'], function () {
-    Route::get('{slug}/login', [\App\Http\Controllers\App\LoginController::class, 'login'])->name('app.login');
-    Route::post('post-login', [\App\Http\Controllers\App\LoginController::class, 'postLogin'])->name('app.post-login');
-    Route::get('{slug}/register', [\App\Http\Controllers\App\LoginController::class, 'register'])->name('app.register');
-    Route::post('post-register', [\App\Http\Controllers\App\LoginController::class, 'postRegistration'])->name('app.post-register');
-    Route::get('{slug}/pages', [\App\Http\Controllers\App\AppController::class, 'menu'])->name('app.pages');
-    Route::get('{slug}/principal', [\App\Http\Controllers\App\AppController::class, 'index'])->name('app.home');
-    Route::get('{slug}/ver-pedido', [\App\Http\Controllers\App\AppController::class, 'verPedido'])->name('app.ver-pedido');
-    Route::get('/produto/{id}', [\App\Http\Controllers\App\AppController::class, 'verProduto'])->name('detalhe.produto');
-    Route::post('/add-produto-carrinho', [\App\Http\Controllers\App\AppController::class, 'addProduto'])->name('add.produto');
-    Route::post('/remove-item/{id}', [\App\Http\Controllers\App\AppController::class, 'removeItem'])->name('remove.item');
-    Route::post('/checkout', [\App\Http\Controllers\App\AppController::class, 'checkoutStep1'])->name('app.checkout');
-    Route::post('/checkout/step2', [\App\Http\Controllers\App\AppController::class, 'checkoutStep2'])->name('app.checkout-step2');
-});
 
+
+Route::get('/menu/{slug}', [\App\Http\Controllers\DashboardController::class, 'viewMenu'])->name('cardapio-online');
 
 Route::group(['middleware' => ['guest']], function () {
+
     Route::get('/', [\App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [\App\Http\Controllers\Auth\LoginController::class, 'postLogin'])->name('auth.post-login');
-
 });
+
 Route::group(['middleware' => ['auth']], function () {
+    Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
+
+
+
     Route::post('/logout', [\App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
     Route::get('/profile', [App\Http\Controllers\UserController::class, 'viewProfile'])->name('profile');
-    Route::post('/update-profile',[App\Http\Controllers\UserController::class, 'changePassword'])->name('profile.update');
+    Route::post('/update-profile', [App\Http\Controllers\UserController::class, 'changePassword'])->name('profile.update');
     Route::get('dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::resource('roles', \App\Http\Controllers\RoleController::class);
     Route::resource('users', \App\Http\Controllers\UserController::class);
@@ -65,8 +59,10 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('categorias-cardapio', \App\Http\Controllers\CategoriaCardapioController::class);
 
         Route::resource('sub-categorias-cardapio', \App\Http\Controllers\SubCategoriaCardapioController::class);
-        Route::get('sub-categorias-cardapio/listaSubCategoriasCardapio/{categoria}',
-            [\App\Http\Controllers\SubCategoriaCardapioController::class, 'listaSubCategoriasCardapio']);
+        Route::get(
+            'sub-categorias-cardapio/listaSubCategoriasCardapio/{categoria}',
+            [\App\Http\Controllers\SubCategoriaCardapioController::class, 'listaSubCategoriasCardapio']
+        );
 
 
         Route::get('sub-categorias-cardapio/{subcategoria}/adicionais', [\App\Http\Controllers\AdicionalCardapioController::class, 'index'])->name('adicionais');
@@ -76,7 +72,6 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('relatorio-vendas', [\App\Http\Controllers\CardapioController::class, 'getRelatorioCardapio'])->name('cardapio.rel-vendas');
         Route::post('cardapios/vendas', [\App\Http\Controllers\CardapioController::class, 'cardapioVendasPdf'])->name('cardapio.vendas-pdf');
-
     });
 
 
@@ -85,25 +80,32 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('produtos', \App\Http\Controllers\ProdutoController::class);
         Route::resource('notas-fiscais', \App\Http\Controllers\NotaFiscalController::class);
         Route::resource('saidas', \App\Http\Controllers\SaidaController::class);
-
     });
 
     Route::group(['prefix' => 'pedidos'], function () {
-        Route::get('imprimir-comanda/{id}', [App\Http\Controllers\PedidoController::class, 'imprimirComanda'])->name('pedidos.comanda');
-        Route::get('imprimir-cupom/{id}', [App\Http\Controllers\PedidoController::class, 'imprimirCupom'])->name('pedidos.cupom');
-        Route::get('lista-mesas', [App\Http\Controllers\PedidoController::class, 'listaMesas'])->name('pedidos.mesas');
-        Route::get('todos-pedidos', [App\Http\Controllers\PedidoController::class, 'pedidos'])->name('pedidos.lista');
-        Route::get('recebidos', [App\Http\Controllers\PedidoController::class, 'pedidosRecebidos'])->name('pedidos.recebidos');
-        Route::get('encerrados', [App\Http\Controllers\PedidoController::class, 'pedidosFinalizados'])->name('pedidos.encerrados');
-        Route::get('pdv', [App\Http\Controllers\PedidoController::class, 'pagamentoPedidos'])->name('pedidos.pdv');
-        Route::get('show/{id}', [App\Http\Controllers\PedidoController::class, 'verPedido'])->name('pedidos.show');
-        Route::post('abrir-comanda', [App\Http\Controllers\PedidoController::class, 'abrirComanda'])->name('pedidos.abrir-comanda');
-        Route::post('add-item', [App\Http\Controllers\PedidoController::class, 'addItem'])->name('pedidos.add-item');
-        Route::post('edit-item', [App\Http\Controllers\PedidoController::class, 'editItem'])->name('pedidos.edit-item');
-        Route::delete('remove-item/{id}', [App\Http\Controllers\PedidoController::class, 'removeItem'])->name('pedidos.remove-item');
-        Route::post('enviar-pedido', [App\Http\Controllers\PedidoController::class, 'enviarPedido'])->name('pedidos.enviar-pedido');
-        Route::post('cancelar-comanda', [App\Http\Controllers\PedidoController::class, 'cancelarComanda'])->name('pedidos.cancelar-comanda');
-        Route::post('encerrar-pedido', [App\Http\Controllers\PedidoController::class, 'encerrarPedido'])->name('pedidos.encerrar-pedido');
+        Route::get('imprimir-comanda/{id}', [PedidoController::class, 'imprimirComanda'])->name('pedidos.comanda');
+        Route::get('imprimir-cupom/{id}', [PedidoController::class, 'imprimirCupom'])->name('pedidos.cupom');
+        Route::get('lista-mesas', [PedidoController::class, 'listaMesas'])->name('pedidos.mesas');
+        Route::get('pedido-manual', [PedidoController::class, 'pedidoManual'])->name('pedidos.pedido-manual');
+        Route::get('todos-pedidos', [PedidoController::class, 'pedidos'])->name('pedidos.lista');
+        Route::get('recebidos', [PedidoController::class, 'pedidosRecebidos'])->name('pedidos.recebidos');
+        Route::get('encerrados', [PedidoController::class, 'pedidosFinalizados'])->name('pedidos.encerrados');
+        Route::get('pdv', [PedidoController::class, 'pagamentoPedidos'])->name('pedidos.pdv');
+        Route::get('show/{id}', [PedidoController::class, 'verPedido'])->name('pedidos.show');
+        Route::post('abrir-comanda', [PedidoController::class, 'abrirComanda'])->name('pedidos.abrir-comanda');
+        Route::post('add-item', [PedidoController::class, 'addItem'])->name('pedidos.add-item');
+        Route::post('edit-item', [PedidoController::class, 'editItem'])->name('pedidos.edit-item');
+        Route::delete('remove-item/{id}', [PedidoController::class, 'removeItem'])->name('pedidos.remove-item');
+        Route::post('enviar-pedido', [PedidoController::class, 'enviarPedido'])->name('pedidos.enviar-pedido');
+        Route::post('cancelar-comanda', [PedidoController::class, 'cancelarComanda'])->name('pedidos.cancelar-comanda');
+        Route::post('excluir-comanda', [PedidoController::class, 'excluirComanda'])->name('pedidos.excluir-comanda');
+        Route::post('encerrar-pedido', [PedidoController::class, 'encerrarPedido'])->name('pedidos.encerrar-pedido');
+        Route::get('pedido-manual', [PedidoController::class, 'pedidoManual'])->name('pedidos.pedido-manual');
+        Route::get('lista-pedido-manual', [PedidoController::class, 'listaPedidosBalcao'])->name('pedidos.lista-pedido-direto');
+        Route::get('pedido-direto/{id}', [PedidoController::class, 'pedidoDireto'])->name('pedidos.pedido-direto');
+        Route::get('relatorio-geral-pedidos', [PedidoController::class, 'getRelatorioPedidos'])->name('pedidos.rel-pedidos');
+        Route::post('relatorio-geral/pedidos-pdf', [PedidoController::class, 'pedidosPdf'])->name('pedidos.pedidos-pdf');
+
     });
 
     Route::group(['prefix' => 'producao'], function () {
@@ -120,11 +122,9 @@ Route::group(['middleware' => ['auth']], function () {
     });
 
     Route::group(['prefix' => 'movimentacao'], function () {
-       Route::get('pagar-pedido/{id}', [App\Http\Controllers\MovimentacaoController::class, 'pagarPedido'])->name('movimentacao.pagar-pedido');
-       Route::post('pagamento-pedido', [App\Http\Controllers\MovimentacaoController::class, 'pagamentoPedido'])->name('movimentacao.pagamento-pedido');
-       Route::post('retirada-caixa', [App\Http\Controllers\MovimentacaoController::class, 'saidaCaixa'])->name('movimentacao.saida-caixa');
-       Route::get('retiradas-caixa', [App\Http\Controllers\MovimentacaoController::class, 'retiradasCaixa'])->name('movimentacao.retirada-caixa');
+        Route::get('pagar-pedido/{id}', [App\Http\Controllers\MovimentacaoController::class, 'pagarPedido'])->name('movimentacao.pagar-pedido');
+        Route::post('pagamento-pedido', [App\Http\Controllers\MovimentacaoController::class, 'pagamentoPedido'])->name('movimentacao.pagamento-pedido');
+        Route::post('retirada-caixa', [App\Http\Controllers\MovimentacaoController::class, 'saidaCaixa'])->name('movimentacao.saida-caixa');
+        Route::get('retiradas-caixa', [App\Http\Controllers\MovimentacaoController::class, 'retiradasCaixa'])->name('movimentacao.retirada-caixa');
     });
-
 });
-

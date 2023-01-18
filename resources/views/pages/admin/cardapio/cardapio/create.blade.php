@@ -148,7 +148,6 @@
 @endsection
 @push('scripts')
     <script>
-        // var url = window.location.origin + '/brasazd';
         var url = '{{env('URL_JS')}}' ;
         $(document).ready(function () {
             $("#categoria").on('change', function (e) {

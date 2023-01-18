@@ -65,33 +65,33 @@
                                 </div>
 
                             </div>
-                            <div class="col-lg-8">
-                                <h4 class="card-title">Alterar Senha</h4>
-                                @include('layouts.partials.alerts')
-                                <div class="mt-4 py-2 border-top border-bottom">
+{{--                            <div class="col-lg-8">--}}
+{{--                                <h4 class="card-title">Alterar Senha</h4>--}}
+{{--                                @include('layouts.partials.alerts')--}}
+{{--                                <div class="mt-4 py-2 border-top border-bottom">--}}
 
-                                    <form class="forms-sample" method="post" action="{{route('profile.update')}}"
-                                          enctype="multipart/form-data">
-                                        @csrf
-                                        @method('post')
-                                        <div class="form-group">
-                                            <label for="exampleInputName1">Senha Atual</label>
-                                            <input type="password" class="form-control " name="current-password" required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="exampleInputName1">Nova Senha </label>
-                                            <input type="password" class="form-control" name="new-password" required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="exampleInputName1">Repita a Senha</label>
-                                            <input type="password" class="form-control" name="new-password_confirmation" required>
-                                        </div>
+{{--                                    <form class="forms-sample" method="post" action="{{route('profile.update')}}"--}}
+{{--                                          enctype="multipart/form-data">--}}
+{{--                                        @csrf--}}
+{{--                                        @method('post')--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label for="exampleInputName1">Senha Atual</label>--}}
+{{--                                            <input type="password" class="form-control " name="current-password" required>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label for="exampleInputName1">Nova Senha </label>--}}
+{{--                                            <input type="password" class="form-control" name="new-password" required>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="form-group">--}}
+{{--                                            <label for="exampleInputName1">Repita a Senha</label>--}}
+{{--                                            <input type="password" class="form-control" name="new-password_confirmation" required>--}}
+{{--                                        </div>--}}
 
-                                        <button type="submit" class="btn btn-primary me-2">Alterar</button>
-                                    </form>
-                                </div>
+{{--                                        <button type="submit" class="btn btn-primary me-2">Alterar</button>--}}
+{{--                                    </form>--}}
+{{--                                </div>--}}
 
-                            </div>
+{{--                            </div>--}}
                         </div>
                     </div>
                 </div>

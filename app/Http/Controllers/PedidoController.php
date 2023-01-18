@@ -11,7 +11,10 @@ use App\Models\CategoriaCardapio;
 use App\Models\Mesa;
 use App\Models\Movimentacao;
 use App\Models\Pedido;
+use App\Models\Produto;
 use App\Models\ProdutosPedido;
+use Barryvdh\DomPDF\Facade\Pdf as PDF;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -29,13 +32,56 @@ class PedidoController extends Controller
         return view('pages.admin.pedidos.lista-mesas', compact('mesas'));
     }
 
+    public function pedidoManual()
+    {
+        $empresa = auth()->user()->empresa->id;
+        $data['empresa_id'] = auth()->user()->empresa->id;
+        $pedido = PedidoService::createPedidoDireto($data);
+        $pedido = PedidoService::getPedidoMesa($pedido->numero_pedido);
+
+        $categorias = CategoriaCardapio::where('empresa_id', $empresa)->get();
+
+        $cardapio = Cardapio::with('categoriasCardapio')
+            ->where('empresa_id', $empresa);
+
+        $produtos = $cardapio->get();
+
+        return redirect()->to('pedidos/pedido-direto/' . $pedido->numero_pedido);
+//        return view('pages.admin.pedidos.pedido-manual', compact('produtos','pedido', 'cardapio'));
+    }
+
+    public function listaPedidosBalcao()
+    {
+        $pedidos = Pedido::with('mesas')
+            ->whereIn('tipo_pedido', ['balcao', 'retirada'])
+            ->orderByDesc('id')
+            ->get();
+
+        return view('pages.admin.pedidos.lista-pedidos-manual', compact('pedidos'));
+    }
+
+    public function pedidoDireto($id)
+    {
+        $empresa = auth()->user()->empresa->id;
+        $categorias = CategoriaCardapio::where('empresa_id', $empresa)->get();
+
+        $cardapio = Cardapio::with('categoriasCardapio')
+            ->where('empresa_id', $empresa);
+
+        $produtos = $cardapio->get();
+
+        $pedido = PedidoService::getPedidoMesa($id);
+
+        return view('pages.admin.pedidos.pedido-manual', compact('categorias', 'produtos', 'pedido'));
+    }
+
     public function abrirComanda(Request $request)
     {
         try {
             $data = $request->except('_token');
 
             $data['empresa_id'] = auth()->user()->empresa->id;
-            $pedido = PedidoService::createPedidoMesa($data);
+            $pedido = PedidoService::createPedidoDireto($data);
             $pedido = PedidoService::getPedidoMesa($pedido->numero_pedido);
 
             Mesa::where('id', $pedido->mesas->id)
@@ -47,9 +93,8 @@ class PedidoController extends Controller
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro');
         }
-
-
     }
+
 
     public function addItem(Request $request)
     {
@@ -62,7 +107,10 @@ class PedidoController extends Controller
             CardapioService::addItem($data);
 
             $pedido->update(['status_pedido' => 'Comanda aberta']);
-            $pedido->mesas->update(['situacao' => 'Comanda Aberta']);
+            if ($pedido->mesas != null) {
+                $pedido->mesas->update(['situacao' => 'Comanda Aberta']);
+            }
+
             $categorias = CategoriaCardapio::where('empresa_id', $data['empresa_id'])->get();
 
             $cardapio = Cardapio::with('categoriasCardapio')
@@ -72,12 +120,10 @@ class PedidoController extends Controller
             return redirect()->back()->with('success', 'Produto Inserido com sucesso')
                 ->with('pedido', $pedido)->with('categorias', $categorias)
                 ->with('produtos', $produtos);
-
         } catch (\Exception $e) {
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro ao inserir.');
         }
-
     }
 
     public function editItem(Request $request)
@@ -103,7 +149,6 @@ class PedidoController extends Controller
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro ao inserir.');
         }
-
     }
 
     public function removeItem($id)
@@ -124,8 +169,12 @@ class PedidoController extends Controller
         $total = (double)($valor) + (double)$vlTaxa;
 
 
-        $pedido->update(['subtotal' => DB::raw('subtotal-' . $valorProduto),
-            'adicionais' => DB::raw('adicionais-' . $adicionais), 'taxa' => $vlTaxa, 'total' => $total]);
+        $pedido->update([
+            'subtotal' => DB::raw('subtotal-' . $valorProduto),
+            'adicionais' => DB::raw('adicionais-' . $adicionais),
+            'taxa' => $vlTaxa,
+            'total' => $total
+        ]);
 
         $produto->adicionais()->delete();
         $produto->delete();
@@ -134,15 +183,20 @@ class PedidoController extends Controller
     public function enviarPedido(Request $request)
     {
         try {
-            $data = $request->except('_token');
+            $data = $request->except('_token', 'redirect');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = Pedido::query()->with('detalhes', 'mesas')
                 ->where('numero_pedido', $data['numero_pedido'])
                 ->first();
+
+            $pedido->update(['nome' => $data['nome'], 'tipo_pedido' => $data['tipo_pedido']]);
             $pedido->detalhes()->where('enviado', 'N')->update(['enviado' => 'S']);
             $pedido->mesas()->update(['situacao' => 'Pedido em Produção']);
             $pedido->update(['status_pedido' => 'Em Produção']);
 
+            if (isset($request->redirect)) {
+                return redirect()->route('movimentacao.pagar-pedido', $pedido->id);
+            }
             return redirect()->route('pedidos.mesas')->with('success', 'Pedido enviado para produção');
         } catch (\Exception $e) {
             Log::info('Ocorreu um erro: ' . $e->getMessage());
@@ -152,7 +206,6 @@ class PedidoController extends Controller
 
     public function cancelarComanda(Request $request)
     {
-
         try {
             $data = $request->except('_token');
             $data['empresa_id'] = auth()->user()->empresa->id;
@@ -160,13 +213,41 @@ class PedidoController extends Controller
                 ->where('id', $data['id'])
                 ->first();
             $pedido->detalhes()->where('enviado', 'N')->update(['enviado' => 'N']);
-            $pedido->mesas()->update(['situacao' => 'Livre']);
-            $pedido->update(['status_pedido' => 'Pedido Cancelado']);
+            if (isset($pedido->mesas)) {
+                $pedido->mesas()->update(['situacao' => 'Livre']);
+            }
 
+            $pedido->update(['status_pedido' => 'Pedido Cancelado']);
 //            return redirect()->route('pedidos.mesas')->with('success', 'Comanda Cancelada com Sucesso!');
         } catch (\Exception $e) {
             Log::info('Ocorreu um erro: ' . $e->getMessage());
 //            return redirect()->route('pedidos.mesas')->with('error', 'Ocorreu um erro ao cancelar pedido.');
+        }
+    }
+
+    public function excluirComanda(Request $request)
+    {
+        try {
+            $data = $request->except('_token');
+            $data['empresa_id'] = auth()->user()->empresa->id;
+
+            $pedido = Pedido::query()->with('detalhes', 'mesas')
+                ->where('id', $data['id'])
+                ->first();
+
+            $pedido->detalhes()->delete();
+//            if (isset($pedido->mesas)) {
+//                $pedido->mesas()->update(['situacao' => 'Livre']);
+//            }
+
+            $pedido->delete();
+            return redirect()->route('pedidos.lista-pedido-direto')->with('success', 'Comanda Cancelada com Sucesso!');
+        } catch (\Exception $e) {
+            Log::info('Ocorreu um erro: ' . $e->getMessage());
+            return redirect()->route('pedidos.lista-pedido-direto')->with(
+                'error',
+                'Ocorreu um erro ao cancelar pedido.'
+            );
         }
     }
 
@@ -194,11 +275,15 @@ class PedidoController extends Controller
 
     public function pedidos()
     {
+        $finalizados = PedidoService::countPedidos(['Pedido Finalizado']);
+        $fila = PedidoService::countPedidos(['Em Produção']);
+        $cancelados = PedidoService::countPedidos(['Pedido Cancelado']);
+
         $pedidos = Pedido::with('mesas')
             ->orderByDesc('id')
             ->get();
 
-        return view('pages.admin.pedidos.index', compact('pedidos'));
+        return view('pages.admin.pedidos.index', compact('pedidos', 'finalizados', 'cancelados', 'fila'));
     }
 
     public function pedidosRecebidos()
@@ -210,7 +295,7 @@ class PedidoController extends Controller
         $pedidos = Pedido::with('mesas')
             ->orderBy('id', 'desc')
             ->whereIn('status_pedido', ['Pedido Efetuado', 'Em Produção', 'Comanda Encerrada'])
-            ->orWhere('status_pedido', 'LIKE', '%Produzido')
+//            ->orWhere('status_pedido', 'LIKE', '%Produzido')
             ->get();
 
         return view('pages.admin.pedidos.recebidos', compact('pedidos', 'finalizados', 'fila', 'cancelados'));
@@ -234,7 +319,10 @@ class PedidoController extends Controller
         $pedidos = PedidoService::listPedidos(['Pedido Efetuado', 'Em Produção']);
         $recebidos = PedidoService::listPedidos(['Comanda Encerrada', 'Pedido Finalizado', 'Pedido Cancelado']);
 
-        return view('pages.admin.pedidos.pedidos-pdv', compact('pedidos', 'recebidos', 'finalizados', 'fila', 'cancelados'));
+        return view(
+            'pages.admin.pedidos.pedidos-pdv',
+            compact('pedidos', 'recebidos', 'finalizados', 'fila', 'cancelados')
+        );
     }
 
     public function verPedido($id)
@@ -259,7 +347,6 @@ class PedidoController extends Controller
 
     public function imprimirCupom($id)
     {
-
         $pedido = PedidoService::getPedidoMesa($id);
 
         $movimentacoes = Movimentacao::query()->where('identificador', $pedido->id)
@@ -267,5 +354,42 @@ class PedidoController extends Controller
             ->get();
 
         return view('prints.cupom', compact('pedido', 'movimentacoes'));
+    }
+
+    public function getRelatorioPedidos()
+    {
+        return view('pages.admin.pedidos.relatorio-pedidos');
+    }
+
+    public function pedidosPdf(Request $request)
+    {
+
+        $inicial = $request->data_inicial;
+        $final = $request->data_final;
+
+        if (strtotime($final) < strtotime($inicial)) {
+            return back()->with('warning', 'Período inválido. Tente novamente');
+        }
+
+        $pedidos = Pedido::query()
+            ->whereDate('pedidos.created_at', '>=', $inicial)
+            ->whereDate('pedidos.created_at', '<=', $final)
+            ->where('pedidos.empresa_id', auth()->user()->empresa->id)
+            ->select("tipo_pedido", DB::raw("SUM(total) as vl_total")
+            )
+            ->groupBy("tipo_pedido")
+            ->orderBy('tipo_pedido', 'asc')
+            ->whereIn('pedidos.status_pedido', ['Pedido Finalizado'])
+            ->get();
+
+        $pdf = PDF::loadView('reports.pdf.pedidos-tipo', compact('pedidos', 'inicial', 'final'))
+            ->setPaper('a4', 'portrait');
+
+//        return $pdf->stream('invoice.pdf');
+        return $pdf->download("vendas-pedidod-" .
+            Carbon::parse($inicial)->format('d-m-Y') . " a ". Carbon::parse($final)->format('d-m-Y') .
+            ".pdf");
+
+
     }
 }

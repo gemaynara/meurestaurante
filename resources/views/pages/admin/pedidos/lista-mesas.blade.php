@@ -8,6 +8,7 @@
                     <div class="card-body">
                         <div class="container text-center pt-5">
                             <h4 class="mb-3 mt-5">Lista de Mesas</h4>
+
                             <div class="row pricing-table justify-content-center">
                                 @foreach($mesas as $mesa)
                                     <div class="col-md-3 col-xl-3 grid-margin stretch-card pricing-card">

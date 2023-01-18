@@ -8,14 +8,16 @@
                     <div class="card-body">
                         <div class="container-fluid">
                             <h3 class="text-right my-5">Pedido #{{$pedido->numero_pedido}}</h3>
+
                             <h3 class="text-right my-5">
-                                Mesa {{!is_null($pedido->mesas) ? $pedido->mesas->codigo: '-'}}</h3>
+                                {{!is_null($pedido->mesas) ? 'Mesa: '.$pedido->mesas->codigo: ''}}
+                                {{!is_null($pedido->nome) ? 'Cliente: '.$pedido->nome: ''}}</h3>
                             <hr>
                         </div>
                         <div class="container-fluid d-flex justify-content-between">
                             <div class="col-lg-6 ps-0">
                                 <p class="mt-6 mb-2"><b>Situação Pedido:</b> {{$pedido->status_pedido}}</p>
-                                {{--                                <p>104,<br>Minare SK,<br>Canada, K1A 0G9.</p>--}}
+                                <p class="mt-6 mb-2"><b>Tipo Pedido:</b> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</p>
                             </div>
                             <div class="col-lg-6 pr-0">
                                 {{--                                                                <p class="mt-5 mb-2 text-right"><b>Invoice to</b></p>--}}
@@ -76,14 +78,15 @@
                             <hr>
                         </div>
                         <div class="container-fluid w-100">
-                            <a href="{{\Illuminate\Support\Facades\URL::previous()}}" class="btn btn-success float-right mt-4"><i
+                            <a href="{{\Illuminate\Support\Facades\URL::previous()}}"
+                               class="btn btn-success float-right mt-4"><i
                                     class="ti-arrow-circle-left me-1"></i>Voltar</a>
                             <a href="{{route('pedidos.cupom', ['id'=>$pedido->numero_pedido])}}" target="_blank"
                                class="btn btn-primary float-right mt-4 ms-2"><i class="ti-printer me-1"></i>Imprimir
                                 Cupom</a>
 
 
-{{--                            <a href="#" class="btn btn-warning float-right mt-4"><i class="ti-money me-1"></i>Ir para Pagamento</a>--}}
+                            {{--                            <a href="#" class="btn btn-warning float-right mt-4"><i class="ti-money me-1"></i>Ir para Pagamento</a>--}}
 
                         </div>
                     </div>
@@ -108,7 +111,7 @@
                                         </h6>
                                         <p class="text-muted mb-4">
                                             <i class="ti-time"></i>
-                                            {{$mov->created_at->diffForHumans(now())}}
+                                            {{$mov->created_at->longRelativeDiffForHumans(now())}}
                                         </p>
                                     </li>
                                     <?php $saldo_pago += $mov->valor_pago ?>
@@ -139,7 +142,8 @@
 
 
                             <button type="button" class="btn btn-success float-right mt-4"
-                                    data-bs-toggle="modal" {{((!$existeCaixa) || ($pedido->status_pedido == 'Pedido Cancelado' || $pedido->status_pedido == 'Pedido Finalizado')) ? 'disabled': ''}}
+                                    data-bs-toggle="modal"
+                                    {{((!$existeCaixa) || ($pedido->status_pedido == 'Pedido Cancelado' || $pedido->status_pedido == 'Pedido Finalizado')) ? 'disabled': ''}}
                                     data-bs-target="#modal-pagamento"><i class="ti-money me-1"></i>Realizar
                                 Pagamento
                             </button>

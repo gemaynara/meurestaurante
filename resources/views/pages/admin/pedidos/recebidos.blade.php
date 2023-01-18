@@ -65,7 +65,7 @@
                                     <tr>
                                         <td>{{$p->id}}</td>
                                         <td>{{$p->numero_pedido}}</td>
-                                        <td><label class="badge badge-success">{{$p->tipo_pedido}}</label></td>
+                                        <td><label class="badge badge-success">{{\App\Helpers\Helper::getTypeOrder($p->tipo_pedido)}}</label></td>
                                         <td>{{!is_null($p->mesas) ?$p->mesas->codigo: '-'}}</td>
                                         <td>{{\Carbon\Carbon::parse($p->created_at)->format('d/m/Y')}}</td>
                                         <td><label class="badge badge-info">{{$p->status_pedido}}</label></td>

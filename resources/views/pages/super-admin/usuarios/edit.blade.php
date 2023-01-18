@@ -74,7 +74,8 @@
                                             <select class="js-example-basic-single w-100 " name="empresa_id" required>
                                                 <option>Selecione</option>
                                                 @foreach($empresas as $value)
-                                                    <option value="{{$value->id}}" {{$user->empresa_id == $value->id? 'selected': ''}}>{{$value->razao_social}}</option>
+                                                    <option value="{{$value->id}}"
+                                                        {{$user->empresa_id == $value->id? 'selected': ''}}>{{$value->razao_social}}</option>
                                                 @endforeach
                                             </select>
                                         </div>

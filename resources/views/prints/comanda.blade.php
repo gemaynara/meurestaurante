@@ -19,9 +19,12 @@
     </tr>
     <tr>
         <th colspan="3">
-            Mesa: {{$pedido->mesas->codigo}} <br/>
+            @if(!is_null($pedido->mesas))
+                Mesa: {{$pedido->mesas->codigo}} <br/>
+            @endif
             {{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}} <br/>
-            Nº Pessoas na mesa: {{$pedido->numero_pessoas}}
+            Nº Pessoas na mesa: {{$pedido->numero_pessoas}} <br/>
+            <strong> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</strong>
         </th>
     </tr>
     <tr>

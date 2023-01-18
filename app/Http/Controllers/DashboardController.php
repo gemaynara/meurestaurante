@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cardapio;
+use App\Models\CategoriaCardapio;
 use App\Models\EmpresaParametros;
 use App\Models\NotaFiscal;
 use App\Models\Pedido;
@@ -13,14 +14,32 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+
+    public function viewMenu($slug)
+    {
+
+        $restaurante = EmpresaParametros::query()->with('empresa')
+            ->where('slug', $slug)
+            ->first();
+
+        $categorias = CategoriaCardapio::all();
+        $cardapio = Cardapio::query()->with('categoriasCardapio')
+            ->get();
+
+        return view('menu', compact('categorias', 'cardapio', 'restaurante'));
+    }
+
     public function index()
     {
         $user = auth()->user()->empresa->id;
         $today = date('Y-m-d');
+        $mes = date('m');
+
         $empresa = EmpresaParametros::where('empresa_id', $user)
             ->first();
 
         $itensCardapio = Cardapio::where('empresa_id', $user)->count();
+
         $produtos = Produto::where('empresa_id', $user)->count();
 
         $vendas = Pedido::where('empresa_id', $user)
@@ -29,14 +48,18 @@ class DashboardController extends Controller
             ->first();
 
         $entradas = NotaFiscal::where('empresa_id', $user)
+            ->whereMonth('created_at', $mes)
             ->select(DB::raw('SUM(valor_total) as total'))->first();
 
         $saidas = Saida::where('empresa_id', $user)
-            ->whereDate('created_at', $today)
+            ->whereMonth('created_at', $mes)
+//            ->whereDate('created_at', $today)
             ->count();
 
         $operadores = Pedido::join('users', 'users.id', 'pedidos.operador_id')
             ->select(DB::raw('SUM(total) as valor_total'), 'users.name')
+            ->whereMonth('pedidos.created_at', $mes)
+            ->whereNotIn('status_pedido', ['Pedido Cancelado', 'Comanda aberta'])
             ->groupBy('operador_id')
             ->orderByDesc('valor_total')
             ->get();
@@ -56,6 +79,5 @@ class DashboardController extends Controller
             'operadores' => $operadores,
             'estoque' => $estoque
         ]);
-
     }
 }
