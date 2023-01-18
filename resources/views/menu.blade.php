@@ -943,7 +943,7 @@
         <div class="footer-info">
             <p>
                 &copy; <span id="displayYear"></span>
-                <a href="https://brasazd.com.br/">Brasa ZD</a><br><br>
+                <a href="#"> {{$restaurante->empresa->razao_social}}</a><br><br>
             </p>
         </div>
     </div>
