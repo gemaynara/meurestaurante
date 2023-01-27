@@ -99,6 +99,7 @@ class PedidoController extends Controller
     public function addItem(Request $request)
     {
         try {
+            DB::beginTransaction();
             $data = $request->except('_token');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = PedidoService::getPedidoMesa($data['numero_pedido']);
@@ -107,9 +108,7 @@ class PedidoController extends Controller
             CardapioService::addItem($data);
 
             $pedido->update(['status_pedido' => 'Comanda aberta']);
-            if ($pedido->mesas != null) {
-                $pedido->mesas->update(['situacao' => 'Comanda Aberta']);
-            }
+            $pedido->mesas?->update(['situacao' => 'Comanda Aberta']);
 
             $categorias = CategoriaCardapio::where('empresa_id', $data['empresa_id'])->get();
 
@@ -117,10 +116,12 @@ class PedidoController extends Controller
                 ->where('empresa_id', $data['empresa_id']);
 
             $produtos = $cardapio->get();
+            DB::commit();
             return redirect()->back()->with('success', 'Produto Inserido com sucesso')
                 ->with('pedido', $pedido)->with('categorias', $categorias)
                 ->with('produtos', $produtos);
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro ao inserir.');
         }
@@ -129,6 +130,7 @@ class PedidoController extends Controller
     public function editItem(Request $request)
     {
         try {
+            DB::beginTransaction();
             $data = $request->except('_token');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = PedidoService::getPedidoMesa($data['numero_pedido']);
@@ -142,10 +144,12 @@ class PedidoController extends Controller
                 ->where('empresa_id', $data['empresa_id']);
 
             $produtos = $cardapio->get();
+            DB::commit();
             return redirect()->back()->with('success', 'Produto Alterado  com sucesso')
                 ->with('pedido', $pedido)->with('categorias', $categorias)
                 ->with('produtos', $produtos);
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Ocorreu um erro ao inserir.');
         }
@@ -363,7 +367,6 @@ class PedidoController extends Controller
 
     public function pedidosPdf(Request $request)
     {
-
         $inicial = $request->data_inicial;
         $final = $request->data_final;
 
@@ -375,7 +378,9 @@ class PedidoController extends Controller
             ->whereDate('pedidos.created_at', '>=', $inicial)
             ->whereDate('pedidos.created_at', '<=', $final)
             ->where('pedidos.empresa_id', auth()->user()->empresa->id)
-            ->select("tipo_pedido", DB::raw("SUM(total) as vl_total")
+            ->select(
+                "tipo_pedido",
+                DB::raw("SUM(total) as vl_total")
             )
             ->groupBy("tipo_pedido")
             ->orderBy('tipo_pedido', 'asc')
@@ -386,10 +391,10 @@ class PedidoController extends Controller
             ->setPaper('a4', 'portrait');
 
 //        return $pdf->stream('invoice.pdf');
-        return $pdf->download("vendas-pedidod-" .
-            Carbon::parse($inicial)->format('d-m-Y') . " a ". Carbon::parse($final)->format('d-m-Y') .
-            ".pdf");
-
-
+        return $pdf->download(
+            "vendas-pedidod-" .
+            Carbon::parse($inicial)->format('d-m-Y') . " a " . Carbon::parse($final)->format('d-m-Y') .
+            ".pdf"
+        );
     }
 }
