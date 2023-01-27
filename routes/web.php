@@ -75,12 +75,12 @@ Route::group(['middleware' => ['auth']], function () {
     });
 
 
-//    Route::group(['prefix' => 'estoque'], function () {
-//        Route::resource('categorias-produto', \App\Http\Controllers\CategoriaProdutoController::class);
-//        Route::resource('produtos', \App\Http\Controllers\ProdutoController::class);
-//        Route::resource('notas-fiscais', \App\Http\Controllers\NotaFiscalController::class);
-//        Route::resource('saidas', \App\Http\Controllers\SaidaController::class);
-//    });
+    Route::group(['prefix' => 'estoque'], function () {
+        Route::resource('categorias-produto', \App\Http\Controllers\CategoriaProdutoController::class);
+        Route::resource('produtos', \App\Http\Controllers\ProdutoController::class);
+        Route::resource('notas-fiscais', \App\Http\Controllers\NotaFiscalController::class);
+        Route::resource('saidas', \App\Http\Controllers\SaidaController::class);
+    });
 
     Route::group(['prefix' => 'pedidos'], function () {
         Route::get('imprimir-comanda/{id}', [PedidoController::class, 'imprimirComanda'])->name('pedidos.comanda');

@@ -7,10 +7,10 @@
                 <div class="card">
                     <div class="card-body">
                         <h4 class="card-title">Novo Pedido Balcão/Retirada</h4>
-                        <form class="forms-sample" method="post" action="{{route('saidas.store')}}"
-                              enctype="multipart/form-data">
-                            @csrf
-                            @method('post')
+{{--                        <form class="forms-sample" method="post" action="{{route('saidas.store')}}"--}}
+{{--                              enctype="multipart/form-data">--}}
+{{--                            @csrf--}}
+{{--                            @method('post')--}}
                             <div class="col-md-12">
                                 {{--                                <div class="row">--}}
                                 {{--                                    <div class="form-group row">--}}
@@ -313,7 +313,7 @@
 
                             </div>
 
-                        </form>
+{{--                        </form>--}}
                     </div>
                 </div>
             </div>
