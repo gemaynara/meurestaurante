@@ -144,47 +144,47 @@
                 </li>
 {{--            @endcan--}}
 
-            @can('estoque')
-                <li class="nav-item nav-category">Controle de Estoque</li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#notes" aria-expanded="false"
-                       aria-controls="notes">
-                        <i class="menu-icon mdi mdi-set-left-center"></i>
-                        <span class="menu-title">Entrada e Saída</span>
-                        <i class="menu-arrow"></i>
-                    </a>
-                    <div class="collapse" id="notes">
-                        <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link"
-                                                    href="{{route('fornecedores.index')}}">Fornecedores</a>
-                            </li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('notas-fiscais.index')}}">Notas
-                                    Fiscais</a>
-                            </li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('saidas.index')}}">Saída de
-                                    Produtos</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#stock" aria-expanded="false"
-                       aria-controls="stock">
-                        <i class="menu-icon mdi mdi-apps-box"></i>
-                        <span class="menu-title">Controle de Produtos</span>
-                        <i class="menu-arrow"></i>
-                    </a>
-                    <div class="collapse" id="stock">
-                        <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link"
-                                                    href="{{route('categorias-produto.index')}}">Categorias</a>
-                            </li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('produtos.index')}}">Produtos</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            @endcan
+{{--            @can('estoque')--}}
+{{--                <li class="nav-item nav-category">Controle de Estoque</li>--}}
+{{--                <li class="nav-item">--}}
+{{--                    <a class="nav-link" data-bs-toggle="collapse" href="#notes" aria-expanded="false"--}}
+{{--                       aria-controls="notes">--}}
+{{--                        <i class="menu-icon mdi mdi-set-left-center"></i>--}}
+{{--                        <span class="menu-title">Entrada e Saída</span>--}}
+{{--                        <i class="menu-arrow"></i>--}}
+{{--                    </a>--}}
+{{--                    <div class="collapse" id="notes">--}}
+{{--                        <ul class="nav flex-column sub-menu">--}}
+{{--                            <li class="nav-item"><a class="nav-link"--}}
+{{--                                                    href="{{route('fornecedores.index')}}">Fornecedores</a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('notas-fiscais.index')}}">Notas--}}
+{{--                                    Fiscais</a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('saidas.index')}}">Saída de--}}
+{{--                                    Produtos</a>--}}
+{{--                            </li>--}}
+{{--                        </ul>--}}
+{{--                    </div>--}}
+{{--                </li>--}}
+{{--                <li class="nav-item">--}}
+{{--                    <a class="nav-link" data-bs-toggle="collapse" href="#stock" aria-expanded="false"--}}
+{{--                       aria-controls="stock">--}}
+{{--                        <i class="menu-icon mdi mdi-apps-box"></i>--}}
+{{--                        <span class="menu-title">Controle de Produtos</span>--}}
+{{--                        <i class="menu-arrow"></i>--}}
+{{--                    </a>--}}
+{{--                    <div class="collapse" id="stock">--}}
+{{--                        <ul class="nav flex-column sub-menu">--}}
+{{--                            <li class="nav-item"><a class="nav-link"--}}
+{{--                                                    href="{{route('categorias-produto.index')}}">Categorias</a>--}}
+{{--                            </li>--}}
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('produtos.index')}}">Produtos</a>--}}
+{{--                            </li>--}}
+{{--                        </ul>--}}
+{{--                    </div>--}}
+{{--                </li>--}}
+{{--            @endcan--}}
             @can('caixa')
                 <li class="nav-item nav-category">controle de caixa</li>
                 <li class="nav-item">
