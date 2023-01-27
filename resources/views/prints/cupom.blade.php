@@ -14,7 +14,8 @@
     <tr>
         <th class="title" colspan="3">{{app('restaurante')['razao_social']}} <br/>
             <small>
-                {{app('restaurante')['endereco']}} - {{app('restaurante')['bairro']}} - CEP: {{app('restaurante')['cep']}}
+                {{app('restaurante')['endereco']}} - {{app('restaurante')['bairro']}} -
+                CEP: {{app('restaurante')['cep']}}
                 <br>
                 {{app('restaurante')['cidade']}} - {{app('restaurante')['estado']}}
             </small>
@@ -25,17 +26,15 @@
     </tr>
     <tr>
         <th colspan="3">
-            @if(!is_null($pedido->mesas))
-                Mesa: {{$pedido->mesas->codigo}} <br/>
-            @endif
-            {{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}} <br/>
-            <p>Nº Pessoas na mesa: {{$pedido->numero_pessoas}}</p>
+{{--            <span> {{!is_null($pedido->mesas)? 'Mesa: '. $pedido->mesas->codigo :''}}</span>--}}
+            <span>{{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}} </span><br>
+            <span>Nº Pessoas na mesa: {{$pedido->numero_pessoas}}</span><br>
             <strong> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</strong>
         </th>
     </tr>
     <tr>
         <th class="ttu" colspan="3">
-            <b>CUPOM NÃO FISCAL</b>
+            <span> <strong>CUPOM NÃO FISCAL</strong></span>
         </th>
     </tr>
     </thead>

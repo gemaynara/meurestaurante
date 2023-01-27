@@ -1,11 +1,15 @@
 body {
-    width: 150mm !important;
+    width: 80mm !important;
+    margin-bottom: 0!important;
+    margin-left: 0!important;
     /*min-height: 200mm!important;*/
 }
 
 @media print {
     body{
-        width: 150mm!important;
+        width: 80mm!important;
+        margin-bottom: 0!important;
+        margin-left: 0!important;
         /*min-height: 200mm!important;*/
     }
 }
@@ -28,7 +32,7 @@ body {
 .printer-ticket,
 .printer-ticket * {
     font-family: Tahoma, Geneva, sans-serif;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .printer-ticket th:nth-child(2),
@@ -44,7 +48,7 @@ body {
 
 .printer-ticket th {
     font-weight: inherit;
-    padding: 10px 0;
+    padding: 12px 0;
     text-align: center;
     border-bottom: 1px dashed #BCBCBC;
 }
