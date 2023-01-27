@@ -157,36 +157,45 @@ class PedidoController extends Controller
 
     public function removeItem($id)
     {
-        $produto = ProdutosPedido::query()->with('adicionais')->find($id);
+        try {
+            DB::beginTransaction();
+            $produto = ProdutosPedido::query()->with('adicionais')->find($id);
 
-        $adicionais = $produto->adicionais->sum('subtotal');
-        $valorProduto = $produto->valor_subtotal;
+            $adicionais = $produto->adicionais->sum('subtotal');
+            $valorProduto = $produto->valor_subtotal;
 
-        $pedido = Pedido::where('id', $produto->pedido_id)
-            ->first();
+            $pedido = Pedido::where('id', $produto->pedido_id)
+                ->first();
 
-        $vlSubtotal = $pedido->subtotal;
-        $vlAdicionais = $pedido->adicionais;
+            $vlSubtotal = $pedido->subtotal;
+            $vlAdicionais = $pedido->adicionais;
 
-        $valor = ($vlSubtotal + $vlAdicionais) - ($valorProduto + $adicionais);
-        $vlTaxa = Helper::getAmountTaxa($valor);
-        $total = (double)($valor) + (double)$vlTaxa;
+            $valor = ($vlSubtotal + $vlAdicionais) - ($valorProduto + $adicionais);
+            $vlTaxa = Helper::getAmountTaxa($valor);
+            $total = (double)($valor) + (double)$vlTaxa;
 
 
-        $pedido->update([
-            'subtotal' => DB::raw('subtotal-' . $valorProduto),
-            'adicionais' => DB::raw('adicionais-' . $adicionais),
-            'taxa' => $vlTaxa,
-            'total' => $total
-        ]);
+            $pedido->update([
+                'subtotal' => DB::raw('subtotal-' . $valorProduto),
+                'adicionais' => DB::raw('adicionais-' . $adicionais),
+                'taxa' => $vlTaxa,
+                'total' => $total
+            ]);
 
-        $produto->adicionais()->delete();
-        $produto->delete();
+            $produto->adicionais()->delete();
+            $produto->delete();
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::info('Ocorreu um erro: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Ocorreu um erro ao inserir.');
+        }
     }
 
     public function enviarPedido(Request $request)
     {
         try {
+            DB::beginTransaction();
             $data = $request->except('_token', 'redirect');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = Pedido::query()->with('detalhes', 'mesas')
@@ -201,8 +210,10 @@ class PedidoController extends Controller
             if (isset($request->redirect)) {
                 return redirect()->route('movimentacao.pagar-pedido', $pedido->id);
             }
+            DB::commit();
             return redirect()->route('pedidos.mesas')->with('success', 'Pedido enviado para produção');
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->route('pedidos.mesas')->with('error', 'Ocorreu um erro ao enviar pedido.');
         }
@@ -211,6 +222,7 @@ class PedidoController extends Controller
     public function cancelarComanda(Request $request)
     {
         try {
+            DB::beginTransaction();
             $data = $request->except('_token');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = Pedido::query()->with('detalhes', 'mesas')
@@ -222,8 +234,10 @@ class PedidoController extends Controller
             }
 
             $pedido->update(['status_pedido' => 'Pedido Cancelado']);
+            DB::commit();
 //            return redirect()->route('pedidos.mesas')->with('success', 'Comanda Cancelada com Sucesso!');
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::info('Ocorreu um erro: ' . $e->getMessage());
 //            return redirect()->route('pedidos.mesas')->with('error', 'Ocorreu um erro ao cancelar pedido.');
         }
@@ -232,6 +246,7 @@ class PedidoController extends Controller
     public function excluirComanda(Request $request)
     {
         try {
+            DB::beginTransaction();
             $data = $request->except('_token');
             $data['empresa_id'] = auth()->user()->empresa->id;
 
@@ -245,8 +260,10 @@ class PedidoController extends Controller
 //            }
 
             $pedido->delete();
+            DB::commit();
             return redirect()->route('pedidos.lista-pedido-direto')->with('success', 'Comanda Cancelada com Sucesso!');
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->route('pedidos.lista-pedido-direto')->with(
                 'error',
@@ -258,6 +275,7 @@ class PedidoController extends Controller
     public function encerrarPedido(Request $request)
     {
         try {
+            DB::beginTransaction();
             $data = $request->except('_token');
             $data['empresa_id'] = auth()->user()->empresa->id;
             $pedido = Pedido::query()->with('detalhes', 'mesas')
@@ -268,9 +286,10 @@ class PedidoController extends Controller
 
             $pedido->mesas()->update(['situacao' => 'Comanda Encerrada']);
             $pedido->update(['status_pedido' => 'Comanda Encerrada']);
-
+            DB::commit();
             return redirect()->route('pedidos.mesas')->with('success', 'Comanda encerrada com sucesso');
         } catch (\Exception $e) {
+            DB::rollBack();
             Log::info('Ocorreu um erro: ' . $e->getMessage());
             return redirect()->route('pedidos.mesas')->with('error', 'Ocorreu um erro ao encerrar o  pedido.');
         }
