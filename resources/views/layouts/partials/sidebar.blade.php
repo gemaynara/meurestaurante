@@ -49,7 +49,7 @@
                     </a>
                     <div class="collapse" id="ui-basic">
                         <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link" href="{{route('mesas.index')}}">Mesas</a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('mesas.index')}}">Mesas</a></li>--}}
                             <li class="nav-item"><a class="nav-link" href="{{route('categorias-cardapio.index')}}">Categorias</a>
                             </li>
                             <li class="nav-item"><a class="nav-link" href="{{route('sub-categorias-cardapio.index')}}">SubCategorias</a>
@@ -72,8 +72,8 @@
                     </a>
                     <div class="collapse" id="form-elements">
                         <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista-pedido-direto')}}">Pedido Balcão/Retirada</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista-pedido-direto')}}">Pedido Balcão/Retirada</a></li>--}}
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a></li>--}}
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.recebidos')}}">Pedidos
                                     Recebidos</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista')}}">Todos os
@@ -82,25 +82,25 @@
                     </div>
                 </li>
             @endcan
-            @can('producao')
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false"
-                       aria-controls="charts">
-                        <i class="menu-icon mdi mdi-clock-alert"></i>
-                        <span class="menu-title">Painel</span>
-                        <i class="menu-arrow"></i>
-                    </a>
-                    <div class="collapse" id="charts">
-                        <ul class="nav flex-column sub-menu">
+{{--            @can('producao')--}}
+{{--                <li class="nav-item">--}}
+{{--                    <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false"--}}
+{{--                       aria-controls="charts">--}}
+{{--                        <i class="menu-icon mdi mdi-clock-alert"></i>--}}
+{{--                        <span class="menu-title">Painel</span>--}}
+{{--                        <i class="menu-arrow"></i>--}}
+{{--                    </a>--}}
+{{--                    <div class="collapse" id="charts">--}}
+{{--                        <ul class="nav flex-column sub-menu">--}}
 {{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'caixa')}}">Pedidos Salão</a></li>--}}
-                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'cozinha')}}">Pedidos Recebidos</a></li>
+{{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'cozinha')}}">Pedidos Recebidos</a></li>--}}
 {{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'delivery')}}">Pedidos--}}
 {{--                                    Entrega/Retirada</a></li>--}}
 
-                        </ul>
-                    </div>
-                </li>
-            @endcan
+{{--                        </ul>--}}
+{{--                    </div>--}}
+{{--                </li>--}}
+{{--            @endcan--}}
             {{--          <li class="nav-item">--}}
             {{--            <a class="nav-link" data-bs-toggle="collapse" href="#tables" aria-expanded="false" aria-controls="tables">--}}
             {{--              <i class="menu-icon mdi mdi-table"></i>--}}
