@@ -23,7 +23,7 @@
                 Mesa: {{$pedido->mesas->codigo}} <br/>
             @endif
             {{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}} <br/>
-            Nº Pessoas na mesa: {{$pedido->numero_pessoas}} <br/>
+            {{--            Nº Pessoas na mesa: {{$pedido->numero_pessoas}} <br/>--}}
             <strong> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</strong>
         </th>
     </tr>
@@ -57,67 +57,67 @@
     @endforeach
     </tbody>
     <tfoot>
-    <tr class="sup ttu p--0">
-        <td colspan="3">
-            <b>Totais</b>
-        </td>
-    </tr>
-    <tr class="ttu">
-        <td colspan="2">Sub-total</td>
-        <td align="right">@money($pedido->subtotal)</td>
-    </tr>
-    <tr class="ttu">
-        <td colspan="2">Adicionais</td>
-        <td align="right">@money($pedido->adicionais)</td>
-    </tr>
-    @if(($pedido->desconto)>0)
-        <tr class="ttu">
-            <td colspan="2">Desconto</td>
-            <td align="right">@money($pedido->desconto)</td>
-        </tr>
-    @endif
-
-    @if($pedido->taxa> 0 )
-        <tr class="ttu">
-            <td colspan="2">Total</td>
-            <td align="right"> @money($pedido->total)</td>
-        </tr>
-    @endif
-    @if($pedido->numero_pessoas > 1)
-        <tr class="ttu">
-            <td colspan="2">Valor por Pessoa</td>
-            <td align="right">@money(($pedido->total)/$pedido->numero_pessoas)</td>
-        </tr>
-
-    @endif
-
     {{--    <tr class="sup ttu p--0">--}}
     {{--        <td colspan="3">--}}
-    {{--            <b>Pagamentos</b>--}}
+    {{--            <b>Totais</b>--}}
     {{--        </td>--}}
     {{--    </tr>--}}
     {{--    <tr class="ttu">--}}
-    {{--        <td colspan="2">Voucher</td>--}}
-    {{--        <td align="right">R$10,00</td>--}}
+    {{--        <td colspan="2">Sub-total</td>--}}
+    {{--        <td align="right">@money($pedido->subtotal)</td>--}}
     {{--    </tr>--}}
     {{--    <tr class="ttu">--}}
-    {{--        <td colspan="2">Dinheiro</td>--}}
-    {{--        <td align="right">R$10,00</td>--}}
+    {{--        <td colspan="2">Adicionais</td>--}}
+    {{--        <td align="right">@money($pedido->adicionais)</td>--}}
     {{--    </tr>--}}
-    {{--    <tr class="ttu">--}}
-    {{--        <td colspan="2">Total pago</td>--}}
-    {{--        <td align="right">R$10,00</td>--}}
-    {{--    </tr>--}}
-    {{--    <tr class="ttu">--}}
-    {{--        <td colspan="2">Troco</td>--}}
-    {{--        <td align="right">R$0,44</td>--}}
-    {{--    </tr>--}}
+    {{--    @if(($pedido->desconto)>0)--}}
+    {{--        <tr class="ttu">--}}
+    {{--            <td colspan="2">Desconto</td>--}}
+    {{--            <td align="right">@money($pedido->desconto)</td>--}}
+    {{--        </tr>--}}
+    {{--    @endif--}}
 
-        <tr class="sup">
-            <td colspan="3" align="center">
-                {{\App\Helpers\Util::BaseUrl()}}
-            </td>
-        </tr>
+    {{--    @if($pedido->taxa> 0 )--}}
+    {{--        <tr class="ttu">--}}
+    {{--            <td colspan="2">Total</td>--}}
+    {{--            <td align="right"> @money($pedido->total)</td>--}}
+    {{--        </tr>--}}
+    {{--    @endif--}}
+    {{--    @if($pedido->numero_pessoas > 1)--}}
+    {{--        <tr class="ttu">--}}
+    {{--            <td colspan="2">Valor por Pessoa</td>--}}
+    {{--            <td align="right">@money(($pedido->total)/$pedido->numero_pessoas)</td>--}}
+    {{--        </tr>--}}
+
+    {{--    @endif--}}
+
+    {{--    --}}{{--    <tr class="sup ttu p--0">--}}
+    {{--    --}}{{--        <td colspan="3">--}}
+    {{--    --}}{{--            <b>Pagamentos</b>--}}
+    {{--    --}}{{--        </td>--}}
+    {{--    --}}{{--    </tr>--}}
+    {{--    --}}{{--    <tr class="ttu">--}}
+    {{--    --}}{{--        <td colspan="2">Voucher</td>--}}
+    {{--    --}}{{--        <td align="right">R$10,00</td>--}}
+    {{--    --}}{{--    </tr>--}}
+    {{--    --}}{{--    <tr class="ttu">--}}
+    {{--    --}}{{--        <td colspan="2">Dinheiro</td>--}}
+    {{--    --}}{{--        <td align="right">R$10,00</td>--}}
+    {{--    --}}{{--    </tr>--}}
+    {{--    --}}{{--    <tr class="ttu">--}}
+    {{--    --}}{{--        <td colspan="2">Total pago</td>--}}
+    {{--    --}}{{--        <td align="right">R$10,00</td>--}}
+    {{--    --}}{{--    </tr>--}}
+    {{--    --}}{{--    <tr class="ttu">--}}
+    {{--    --}}{{--        <td colspan="2">Troco</td>--}}
+    {{--    --}}{{--        <td align="right">R$0,44</td>--}}
+    {{--    --}}{{--    </tr>--}}
+
+    <tr class="sup">
+        <td colspan="3" align="center">
+            {{\App\Helpers\Util::BaseUrl()}}
+        </td>
+    </tr>
     </tfoot>
 </table>
 

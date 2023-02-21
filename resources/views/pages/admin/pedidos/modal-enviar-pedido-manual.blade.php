@@ -9,6 +9,7 @@
                 </button>
             </div>
             <form action="{{route('pedidos.enviar-pedido')}}" method="post">
+                @method('post')
                 @csrf
                 <input type="hidden" name="numero_pedido" value="{{$pedido->numero_pedido}}"/>
                 <input type="hidden" name="redirect" value="true">

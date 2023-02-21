@@ -25,6 +25,7 @@
                         <label for="recipient-name" class="col-form-label">Forma de Pagamento:</label>
                         <select class="form-control" name="forma_pagamento" required>
                             <option value="">Selecione</option>
+                            <option value="Pix">Pix</option>
                             <option value="Cartão Crédito">Cartão de Crédito</option>
                             <option value="Cartão Débito">Cartão de Débito</option>
                             <option value="Dinheiro">Dinheiro</option>

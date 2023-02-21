@@ -196,21 +196,29 @@ class PedidoController extends Controller
     {
         try {
             DB::beginTransaction();
-            $data = $request->except('_token', 'redirect');
+            $data = $request->except('_token', 'redirect', '_method');
+
             $data['empresa_id'] = auth()->user()->empresa->id;
+
             $pedido = Pedido::query()->with('detalhes', 'mesas')
                 ->where('numero_pedido', $data['numero_pedido'])
                 ->first();
 
-            $pedido->update(['nome' => $data['nome'], 'tipo_pedido' => $data['tipo_pedido']]);
-            $pedido->detalhes()->where('enviado', 'N')->update(['enviado' => 'S']);
-            $pedido->mesas()->update(['situacao' => 'Pedido em Produção']);
-            $pedido->update(['status_pedido' => 'Em Produção']);
+            $pedido->update([
+                'tipo_pedido' => $data['tipo_pedido'],
+                'nome' => $data['nome'],
+                'status_pedido' => 'Em Produção'
+            ]);
 
+            $pedido->detalhes()->where('enviado', 'N')->update(['enviado' => 'S']);
+//            $pedido->mesas()->update(['situacao' => 'Pedido em Produção']);
+//            $pedido->update(['status_pedido' => 'Em Produção']);
+
+            DB::commit();
             if (isset($request->redirect)) {
                 return redirect()->route('movimentacao.pagar-pedido', $pedido->id);
             }
-            DB::commit();
+
             return redirect()->route('pedidos.mesas')->with('success', 'Pedido enviado para produção');
         } catch (\Exception $e) {
             DB::rollBack();
@@ -411,7 +419,7 @@ class PedidoController extends Controller
 
 //        return $pdf->stream('invoice.pdf');
         return $pdf->download(
-            "vendas-pedidod-" .
+            "vendas-pedidos-" .
             Carbon::parse($inicial)->format('d-m-Y') . " a " . Carbon::parse($final)->format('d-m-Y') .
             ".pdf"
         );

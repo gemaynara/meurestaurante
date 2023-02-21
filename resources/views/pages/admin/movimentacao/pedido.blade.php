@@ -17,7 +17,8 @@
                         <div class="container-fluid d-flex justify-content-between">
                             <div class="col-lg-6 ps-0">
                                 <p class="mt-6 mb-2"><b>Situação Pedido:</b> {{$pedido->status_pedido}}</p>
-                                <p class="mt-6 mb-2"><b>Tipo Pedido:</b> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</p>
+                                <p class="mt-6 mb-2"><b>Tipo
+                                        Pedido:</b> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</p>
                             </div>
                             <div class="col-lg-6 pr-0">
                                 {{--                                                                <p class="mt-5 mb-2 text-right"><b>Invoice to</b></p>--}}
@@ -161,3 +162,172 @@
         </div>
     </div>
 @endsection
+@push('scripts')
+    <script src="{{asset('/js/JSPrintManager.js')}}"></script>
+    <script src="{{asset('/js/html2canvas.min.js')}}"></script>
+    <script>
+        $(document).ready(function (e) {
+            // e.preventDefault()
+            const url_cupom = "{{route('pedidos.cupom', ['id'=>$pedido->numero_pedido])}}"
+            const url_comanda = "{{route('pedidos.comanda', ['id'=>$pedido->numero_pedido])}}"
+            const status = "{{$pedido->status_pedido}}";
+            if (status === "Pedido Finalizado") {
+                Swal.fire({
+                    icon: "question",
+                    title: "Você tem certeza?",
+                    text: `Que deseja imprimir a comanda e o cupom não fiscal?`,
+                    showDenyButton: true,
+                    showCancelButton: false,
+                    confirmButtonText: 'Sim',
+                    denyButtonText: `Não`,
+                    showLoaderOnConfirm: true,
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Não entendi nada do que rolou aqui
+                        JSPM.JSPrintManager.auto_reconnect = true;
+                        JSPM.JSPrintManager.start();
+                        JSPM.JSPrintManager.WS.onStatusChanged = function () {
+                            if (jspmWSStatus()) {
+                                //get client installed printers
+                                JSPM.JSPrintManager.getPrinters().then(function (myPrinters) {
+                                    var options = '';
+                                    for (var i = 0; i < myPrinters.length; i++) {
+                                        options += '<option>' + myPrinters[i] + '</option>';
+                                    }
+                                    $('#installedPrinterName').html(options);
+                                });
+                            }
+                        };
+
+                        //Check JSPM WebSocket status
+                        function jspmWSStatus() {
+                            if (JSPM.JSPrintManager.websocket_status == JSPM.WSStatus.Open)
+                                return true;
+                            else if (JSPM.JSPrintManager.websocket_status == JSPM.WSStatus.Closed) {
+                                alert('JSPrintManager (JSPM) is not installed or not running! Download JSPM Client App from https://neodynamic.com/downloads/jspm');
+                                return false;
+                            } else if (JSPM.JSPrintManager.websocket_status == JSPM.WSStatus.Blocked) {
+                                alert('JSPM has blocked this website!');
+                                return false;
+                            }
+                        }
+
+                        //Do printing...
+                        function print(o) {
+                            if (jspmWSStatus()) {
+                                //generate an image of HTML content through html2canvas utility
+                                html2canvas(document.getElementById('card'), {scale: 5}).then(function (canvas) {
+
+                                    //Create a ClientPrintJob
+                                    var cpj = new JSPM.ClientPrintJob();
+                                    //Set Printer type (Refer to the help, there many of them!)
+                                    if ($('#useDefaultPrinter').prop('checked')) {
+                                        cpj.clientPrinter = new JSPM.DefaultPrinter();
+                                    } else {
+                                        cpj.clientPrinter = new JSPM.InstalledPrinter($('#installedPrinterName').val());
+                                    }
+                                    //Set content to print...
+                                    var b64Prefix = "data:image/png;base64,";
+                                    var imgBase64DataUri = canvas.toDataURL("image/png");
+                                    var imgBase64Content = imgBase64DataUri.substring(b64Prefix.length, imgBase64DataUri.length);
+
+                                    var myImageFile = new JSPM.PrintFile(imgBase64Content, JSPM.FileSourceType.Base64, 'myFileToPrint.png', 1);
+                                    //add file to print job
+                                    cpj.files.push(myImageFile);
+
+                                    //Send print job to printer!
+                                    cpj.sendToClient();
+
+
+                                });
+                            }
+                        }
+
+                        //------------------------ /PRINT ------------------------------
+
+
+                        let iframe = document.createElement('iframe');
+                        iframe.src = url_cupom;
+                        iframe.onload = function (e) {
+                            // note: this assumes html2canvas v5+
+                            html2canvas(iframe.contentDocument.documentElement, {scale: 5}).then(function (canvas) {
+
+
+                                document.body.removeChild(iframe);
+
+                                // ---------------------- printing canvas ----------------------------
+                                var cpj = new JSPM.ClientPrintJob();
+
+                                cpj.clientPrinter = new JSPM.DefaultPrinter();
+
+                                var b64Prefix = "data:image/png;base64,";
+                                var imgBase64DataUri = canvas.toDataURL("image/png");
+                                var imgBase64Content = imgBase64DataUri.substring(b64Prefix.length, imgBase64DataUri.length);
+
+                                var myImageFile = new JSPM.PrintFile(imgBase64Content, JSPM.FileSourceType.Base64, 'cupom.png', 1);
+                                //add file to print job
+                                cpj.files.push(myImageFile);
+
+                                //Send print job to printer!
+                                cpj.sendToClient();
+
+                                // ---------------------- /printing canvas ----------------------------
+
+                            });
+                        }
+                        // just to hide the iframe
+                        iframe.style.cssText = 'position: absolute; opacity:0; z-index: -9999';
+                        document.body.appendChild(iframe);
+
+
+
+                        let iframe2 = document.createElement('iframe');
+                        iframe2.src = url_comanda;
+                        iframe2.onload = function (e) {
+                            // note: this assumes html2canvas v5+
+                            html2canvas(iframe2.contentDocument.documentElement, {scale: 5}).then(function (canvas) {
+
+
+                                document.body.removeChild(iframe2);
+
+                                // ---------------------- printing canvas ----------------------------
+                                var cpj = new JSPM.ClientPrintJob();
+
+                                cpj.clientPrinter = new JSPM.DefaultPrinter();
+
+                                var b64Prefix = "data:image/png;base64,";
+                                var imgBase64DataUri = canvas.toDataURL("image/png");
+                                var imgBase64Content = imgBase64DataUri.substring(b64Prefix.length, imgBase64DataUri.length);
+
+                                var myImageFile = new JSPM.PrintFile(imgBase64Content, JSPM.FileSourceType.Base64, 'comanda.png', 1);
+                                //add file to print job
+                                cpj.files.push(myImageFile);
+
+                                //Send print job to printer!
+                                cpj.sendToClient();
+
+                                // ---------------------- /printing canvas ----------------------------
+
+                            });
+                        }
+                        // just to hide the iframe
+                        iframe2.style.cssText = 'position: absolute; opacity:0; z-index: -9999';
+                        document.body.appendChild(iframe2);
+
+                        // Swal.fire(
+                        //     "Sucesso!",
+                        //     'O registro foi excluído com sucesso!',
+                        //     'success'
+                        // )
+                    }
+                    // Swal.fire(
+                    //     "Oops!",
+                    //     'Ocorreu um erro!',
+                    //     'error'
+                    // )
+                })
+            }
+
+        })
+    </script>
+@endpush

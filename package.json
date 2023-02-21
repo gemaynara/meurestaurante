@@ -27,6 +27,6 @@
     },
     "dependencies": {
         "vue-axios": "^3.4.1",
-        "vue-router": "^4.0.14"
+        "jspm": "^2.0.0-beta.7"
     }
 }
