@@ -27,7 +27,6 @@
     <tr>
         <th colspan="3">
 {{--            <span> {{!is_null($pedido->mesas)? 'Mesa: '. $pedido->mesas->codigo :''}}</span>--}}
-            <span> {{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome :''}}</span>
             <span>{{!is_null($pedido->nome)? 'Cliente: '. $pedido->nome : ''}} </span><br>
 {{--            <span>Nº Pessoas na mesa: {{$pedido->numero_pessoas}}</span><br>--}}
             <strong> {{\App\Helpers\Helper::getTypeOrder($pedido->tipo_pedido)}}</strong>
