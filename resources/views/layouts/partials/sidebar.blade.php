@@ -1,4 +1,5 @@
 <?php
+
 //$producao = \App\Models\Setor::listaSetores() ?>
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
     @if(auth()->user()->hasRole('Super Admin'))
@@ -49,7 +50,7 @@
                     </a>
                     <div class="collapse" id="ui-basic">
                         <ul class="nav flex-column sub-menu">
-{{--                            <li class="nav-item"><a class="nav-link" href="{{route('mesas.index')}}">Mesas</a></li>--}}
+                            {{--                            <li class="nav-item"><a class="nav-link" href="{{route('mesas.index')}}">Mesas</a></li>--}}
                             <li class="nav-item"><a class="nav-link" href="{{route('categorias-cardapio.index')}}">Categorias</a>
                             </li>
                             <li class="nav-item"><a class="nav-link" href="{{route('sub-categorias-cardapio.index')}}">SubCategorias</a>
@@ -72,8 +73,9 @@
                     </a>
                     <div class="collapse" id="form-elements">
                         <ul class="nav flex-column sub-menu">
-                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista-pedido-direto')}}">Pedido Balcão/Retirada</a></li>
-{{--                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a></li>--}}
+                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista-pedido-direto')}}">Pedido
+                                    Balcão/Retirada</a></li>
+                            {{--                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.mesas')}}">Pedidos Salão</a></li>--}}
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.recebidos')}}">Pedidos
                                     Recebidos</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('pedidos.lista')}}">Todos os
@@ -82,25 +84,25 @@
                     </div>
                 </li>
             @endcan
-{{--            @can('producao')--}}
-{{--                <li class="nav-item">--}}
-{{--                    <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false"--}}
-{{--                       aria-controls="charts">--}}
-{{--                        <i class="menu-icon mdi mdi-clock-alert"></i>--}}
-{{--                        <span class="menu-title">Painel</span>--}}
-{{--                        <i class="menu-arrow"></i>--}}
-{{--                    </a>--}}
-{{--                    <div class="collapse" id="charts">--}}
-{{--                        <ul class="nav flex-column sub-menu">--}}
-{{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'caixa')}}">Pedidos Salão</a></li>--}}
-{{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'cozinha')}}">Pedidos Recebidos</a></li>--}}
-{{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'delivery')}}">Pedidos--}}
-{{--                                    Entrega/Retirada</a></li>--}}
+            {{--            @can('producao')--}}
+            {{--                <li class="nav-item">--}}
+            {{--                    <a class="nav-link" data-bs-toggle="collapse" href="#charts" aria-expanded="false"--}}
+            {{--                       aria-controls="charts">--}}
+            {{--                        <i class="menu-icon mdi mdi-clock-alert"></i>--}}
+            {{--                        <span class="menu-title">Painel</span>--}}
+            {{--                        <i class="menu-arrow"></i>--}}
+            {{--                    </a>--}}
+            {{--                    <div class="collapse" id="charts">--}}
+            {{--                        <ul class="nav flex-column sub-menu">--}}
+            {{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'caixa')}}">Pedidos Salão</a></li>--}}
+            {{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'cozinha')}}">Pedidos Recebidos</a></li>--}}
+            {{--                            <li class="nav-item"><a class="nav-link" href="{{route('producao.pedidos', 'delivery')}}">Pedidos--}}
+            {{--                                    Entrega/Retirada</a></li>--}}
 
-{{--                        </ul>--}}
-{{--                    </div>--}}
-{{--                </li>--}}
-{{--            @endcan--}}
+            {{--                        </ul>--}}
+            {{--                    </div>--}}
+            {{--                </li>--}}
+            {{--            @endcan--}}
             {{--          <li class="nav-item">--}}
             {{--            <a class="nav-link" data-bs-toggle="collapse" href="#tables" aria-expanded="false" aria-controls="tables">--}}
             {{--              <i class="menu-icon mdi mdi-table"></i>--}}
@@ -125,24 +127,42 @@
             {{--              </ul>--}}
             {{--            </div>--}}
             {{--          </li>--}}
-{{--            @can('delivery')--}}
-                <li class="nav-item nav-category">entrega e retirada</li>
-                <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="collapse" href="#delivery" aria-expanded="false"
-                       aria-controls="delivery">
-                        <i class="menu-icon mdi mdi-motorbike"></i>
-                        <span class="menu-title">Entrega e Retirada</span>
-                        <i class="menu-arrow"></i>
-                    </a>
-                    <div class="collapse" id="delivery">
-                        <ul class="nav flex-column sub-menu">
-{{--                            <li class="nav-item"><a class="nav-link" href="pages/samples/login.html">Horário de Funcionamento </a></li>--}}
-                            <li class="nav-item"><a class="nav-link" href="{{route('cardapio-online', ['slug'=>auth()->user()->empresa->parametros->slug])}}">Cardápio On-line</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-{{--            @endcan--}}
+            {{--            @can('delivery')--}}
+            <li class="nav-item nav-category">Cardápio Cliente</li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#delivery" aria-expanded="false"
+                   aria-controls="delivery">
+                    <i class="menu-icon mdi mdi-food"></i>
+                    <span class="menu-title">Cardápio Cliente</span>
+                    <i class="menu-arrow"></i>
+                </a>
+                <div class="collapse" id="delivery">
+                    <ul class="nav flex-column sub-menu">
+                        <li class="nav-item"><a class="nav-link" href="{{route('cardapio-qrcode', auth()->user()->empresa->parametros->slug)}}">Cardápio QrCode </a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                                href="{{route('cardapio-online', ['slug'=>auth()->user()->empresa->parametros->slug])}}">Cardápio
+                                On-line</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            {{--                <li class="nav-item nav-category">entrega e retirada</li>--}}
+            {{--                <li class="nav-item">--}}
+            {{--                    <a class="nav-link" data-bs-toggle="collapse" href="#delivery" aria-expanded="false"--}}
+            {{--                       aria-controls="delivery">--}}
+            {{--                        <i class="menu-icon mdi mdi-motorbike"></i>--}}
+            {{--                        <span class="menu-title">Entrega e Retirada</span>--}}
+            {{--                        <i class="menu-arrow"></i>--}}
+            {{--                    </a>--}}
+            {{--                    <div class="collapse" id="delivery">--}}
+            {{--                        <ul class="nav flex-column sub-menu">--}}
+            {{--                            <li class="nav-item"><a class="nav-link" href="pages/samples/login.html">Horário de Funcionamento </a></li>--}}
+            {{--                            <li class="nav-item"><a class="nav-link" href="{{route('cardapio-online', ['slug'=>auth()->user()->empresa->parametros->slug])}}">Cardápio On-line</a>--}}
+            {{--                            </li>--}}
+            {{--                        </ul>--}}
+            {{--                    </div>--}}
+            {{--                </li>--}}
+            {{--            @endcan--}}
 
             @can('estoque')
                 <li class="nav-item nav-category">Controle de Estoque</li>
@@ -232,8 +252,10 @@
                         <ul class="nav flex-column sub-menu">
                             <li class="nav-item"><a class="nav-link" href="{{route('caixa.rel-resumo')}}">Resumo do
                                     Caixa</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('cardapio.rel-vendas')}}">Itens Vendidos</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.rel-pedidos')}}">Vendas Realizadas</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('cardapio.rel-vendas')}}">Itens
+                                    Vendidos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('pedidos.rel-pedidos')}}">Vendas
+                                    Realizadas</a></li>
                         </ul>
                     </div>
                 </li>

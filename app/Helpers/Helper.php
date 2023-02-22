@@ -45,6 +45,18 @@ class Helper
         return false;
     }
 
+    public static function uploadFile($file, $disk = 'imagens')
+    {
+        $fileName = time() . '-' . $file->hashName();
+
+        $upload = Storage::disk($disk)->put($fileName, File::get($file));
+        if ($upload) {
+            return $fileName;
+        }
+
+        return false;
+    }
+
     public static function generateNumber($lenght)
     {
         $random = '';

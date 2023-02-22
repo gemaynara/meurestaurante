@@ -17,7 +17,7 @@
                                         <label class="col-sm-3 col-form-label">Nome/ Razão Social</label>
                                         <div class="col-sm-9">
                                             <input type="text" class="form-control" name="razao_social"
-                                                   value="{{$empresa->razao_social}}" ma
+                                                   value="{{$empresa->razao_social}}"
                                                    required>
                                         </div>
                                     </div>
@@ -132,7 +132,7 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label">Imagem</label>
                                         <div class="col-sm-9">
-                                            <input type="file" class="form-control" name="logo"
+                                            <input type="file" class="form-control" name="logo" accept="image/*"
                                                    onchange="previewFile(this)">
                                         </div>
                                     </div>
@@ -140,7 +140,29 @@
                                 <div class="col-md-6">
                                     <div class="form-group row">
                                         <div class="col-sm-9">
-                                            <img src="{{asset('imgs/empresas/'. $empresa->parametros->logo)}}" alt="" id="img" width="300px">
+                                            <img src="{{asset('imgs/empresas/'. $empresa->parametros->logo)}}" alt=""
+                                                 id="img" width="300px">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label">Cardápio QrCode</label>
+                                        <div class="col-sm-9">
+                                            <input type="file" class="form-control" name="cardapio"
+                                                   accept="application/pdf">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group row">
+                                        <div class="col-sm-9">
+                                            <a href="{{route('cardapio-qrcode', $empresa->parametros->slug)}}"
+                                               target="_blank">Ver Arquivo</a>
                                         </div>
                                     </div>
                                 </div>

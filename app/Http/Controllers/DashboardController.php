@@ -17,7 +17,6 @@ class DashboardController extends Controller
 
     public function viewMenu($slug)
     {
-
         $restaurante = EmpresaParametros::query()->with('empresa')
             ->where('slug', $slug)
             ->first();
@@ -27,6 +26,18 @@ class DashboardController extends Controller
             ->get();
 
         return view('menu', compact('categorias', 'cardapio', 'restaurante'));
+    }
+
+    public function viewMenuQrCode($slug)
+    {
+        $restaurante = EmpresaParametros::query()->with('empresa')
+            ->where('slug', $slug)
+            ->first();
+
+        $caminho = file_get_contents(public_path() . '/imgs/empresas_cardapio/' . $restaurante->arquivo_cardapio);
+
+        return response($caminho)->header('Content-type','application/pdf');
+
     }
 
     public function index()

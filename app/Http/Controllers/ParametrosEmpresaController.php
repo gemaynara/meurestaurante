@@ -30,6 +30,10 @@ class ParametrosEmpresaController extends Controller
                 $data['logo'] = Helper::uploadImage($request->file('logo'), 'empresas');
                 EmpresaParametros::where('empresa_id', $id)->update(['logo' => $data['logo']]);
             }
+            if (!is_null($request->file('cardapio'))) {
+                $data['arquivo_cardapio'] = Helper::uploadFile($request->file('cardapio'), 'empresas_cardapio');
+                EmpresaParametros::where('empresa_id', $id)->update(['arquivo_cardapio' => $data['arquivo_cardapio']]);
+            }
             Empresa::where('id', $id)->update([
                 'razao_social' => $data['razao_social'],
                 'cnpj' => $data['cnpj'],

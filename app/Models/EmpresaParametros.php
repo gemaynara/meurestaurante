@@ -18,7 +18,8 @@ class EmpresaParametros extends Model
         'taxa_entrega',
         'latitude',
         'longitude',
-        'slug'
+        'slug',
+        'arquivo_cardapio'
     ];
 
     public function empresa(){

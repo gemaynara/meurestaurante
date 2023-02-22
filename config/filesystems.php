@@ -64,6 +64,10 @@ return [
             'driver' => 'local',
             'root' => public_path() . '/imgs/empresas',
         ],
+        'empresas_cardapio' => [
+            'driver' => 'local',
+            'root' => public_path() . '/imgs/empresas_cardapio',
+        ],
 
         's3' => [
             'driver' => 's3',

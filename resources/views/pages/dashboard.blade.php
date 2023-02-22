@@ -2,7 +2,7 @@
 @section('content')
     <div class="content-wrapper">
         <div class="row">
-            <div class="col-md-4 grid-margin">
+            <div class="col-md-3 grid-margin">
                 <div class="card d-flex align-items-start">
                     <div class="card-body">
                         <div class="d-flex flex-row align-items-start">
@@ -15,7 +15,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 grid-margin">
+            <div class="col-md-3 grid-margin">
                 <div class="card d-flex align-items-start">
                     <div class="card-body">
                         <div class="d-flex flex-row align-items-start">
@@ -28,7 +28,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 grid-margin">
+            <div class="col-md-3 grid-margin">
                 <div class="card d-flex align-items-start">
                     <div class="card-body">
                         <div class="d-flex flex-row align-items-start">
@@ -36,6 +36,21 @@
                             <div class="ms-3">
                                 <h6 class="text-twitter vendas">@money($vendas)</h6>
                                 <p class="mt-2 text-muted card-text">Vendas Realizadas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 grid-margin">
+                <div class="card d-flex align-items-start">
+                    <div class="card-body">
+                        <div class="d-flex flex-row align-items-start">
+                            <i class="ti-shopping-cart text-twitter icon-md"></i>
+                            <div class="ms-3">
+                                <h6 class="text-twitter"><a
+                                        href="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data={{route('cardapio-qrcode', ['slug'=>auth()->user()->empresa->parametros->slug])}}"
+                                        target="_blank">Ver QrCode</a></h6>
+                                <p class="mt-2 text-muted card-text"> Qrcode Cardápio</p>
                             </div>
                         </div>
                     </div>
@@ -73,7 +88,7 @@
                                     <tr>
                                         <td class="py-1 ps-0">
                                             <div class="d-flex align-items-center">
-{{--                                                <img src="../../../../images/faces/face1.jpg" alt="profile">--}}
+                                                {{--                                                <img src="../../../../images/faces/face1.jpg" alt="profile">--}}
                                                 <div class="ms-3">
                                                     <p class="mb-0">{{$est->nome}}</p>
                                                     <p class="mb-0 text-muted text-small">{{$est->categoriasProduto->nome}}</p>
