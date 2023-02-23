@@ -138,7 +138,9 @@
                 </a>
                 <div class="collapse" id="delivery">
                     <ul class="nav flex-column sub-menu">
-                        <li class="nav-item"><a class="nav-link" href="{{route('cardapio-qrcode', auth()->user()->empresa->parametros->slug)}}">Cardápio QrCode </a></li>
+                        <li class="nav-item"><a class="nav-link"
+                                                href="{{route('qrcode',['slug'=> auth()->user()->empresa->parametros->slug])}}">Cardápio
+                                QrCode </a></li>
                         <li class="nav-item"><a class="nav-link"
                                                 href="{{route('cardapio-online', ['slug'=>auth()->user()->empresa->parametros->slug])}}">Cardápio
                                 On-line</a>

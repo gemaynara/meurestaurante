@@ -48,7 +48,7 @@
                             <i class="ti-shopping-cart text-twitter icon-md"></i>
                             <div class="ms-3">
                                 <h6 class="text-twitter"><a
-                                        href="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data={{route('cardapio-qrcode', ['slug'=>auth()->user()->empresa->parametros->slug])}}"
+                                        href="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data={{route('qrcode', ['slug'=>auth()->user()->empresa->parametros->slug])}}"
                                         target="_blank">Ver QrCode</a></h6>
                                 <p class="mt-2 text-muted card-text"> Qrcode Cardápio</p>
                             </div>

@@ -27,6 +27,7 @@ class CardapioController extends Controller
      */
     public function index()
     {
+
         $cardapios = Cardapio::query()
             ->where('empresa_id', auth()->user()->empresa->id)
             ->get();

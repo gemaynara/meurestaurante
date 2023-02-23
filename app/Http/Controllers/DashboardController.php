@@ -28,19 +28,19 @@ class DashboardController extends Controller
         return view('menu', compact('categorias', 'cardapio', 'restaurante'));
     }
 
-    public function viewMenuQrCode($slug)
+    public function menuQrCode($slug)
     {
         $restaurante = EmpresaParametros::query()->with('empresa')
             ->where('slug', $slug)
             ->first();
 
-//        $caminho = file_get_contents(public_path() . '/imgs/empresas_cardapio/' . $restaurante->arquivo_cardapio);
-//
-//        if (is_null($restaurante->arquivo_cardapio)){
-//            return [];
-//        }
-//        return response($caminho)->header('Content-type','application/pdf');
-        return [];
+        $caminho = file_get_contents(public_path() . '/imgs/empresas_cardapio/' . $restaurante->arquivo_cardapio);
+
+        if (is_null($restaurante->arquivo_cardapio)){
+            return [];
+        }
+        return response($caminho)->header('Content-type','application/pdf');
+
     }
 
     public function index()

@@ -16,9 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/menu/{slug}', [\App\Http\Controllers\DashboardController::class, 'viewMenu'])->name('cardapio-online');
-Route::get('/cardapio/{slug}', [\App\Http\Controllers\DashboardController::class, 'viewMenuQrCode'])->name(
-    'cardapio-qrcode'
-);
+Route::get('/qrcode-cardapio/{slug}', [\App\Http\Controllers\DashboardController::class, 'menuQrCode'])->name('qrcode');
 
 Route::group(['middleware' => ['guest']], function () {
     Route::get('/', [\App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
