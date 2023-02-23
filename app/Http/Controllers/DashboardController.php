@@ -34,13 +34,13 @@ class DashboardController extends Controller
             ->where('slug', $slug)
             ->first();
 
-        $caminho = file_get_contents(public_path() . '/imgs/empresas_cardapio/' . $restaurante->arquivo_cardapio);
-
-        if (is_null($restaurante->arquivo_cardapio)){
-            return [];
-        }
-        return response($caminho)->header('Content-type','application/pdf');
-
+//        $caminho = file_get_contents(public_path() . '/imgs/empresas_cardapio/' . $restaurante->arquivo_cardapio);
+//
+//        if (is_null($restaurante->arquivo_cardapio)){
+//            return [];
+//        }
+//        return response($caminho)->header('Content-type','application/pdf');
+        return [];
     }
 
     public function index()
