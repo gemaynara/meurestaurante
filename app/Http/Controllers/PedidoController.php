@@ -108,7 +108,7 @@ class PedidoController extends Controller
             CardapioService::addItem($data);
 
             $pedido->update(['status_pedido' => 'Comanda aberta']);
-            $pedido->mesas?->update(['situacao' => 'Comanda Aberta']);
+//            $pedido->mesas?->update(['situacao' => 'Comanda Aberta']);
 
             $categorias = CategoriaCardapio::where('empresa_id', $data['empresa_id'])->get();
 
