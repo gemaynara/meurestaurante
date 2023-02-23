@@ -161,7 +161,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group row">
                                         <div class="col-sm-9">
-                                            <a href="{{route('cardapio-qrcode', auth()->user()->empresa->parametros->slug)}}"
+                                            <a href="{{route('qrcode', auth()->user()->empresa->parametros->slug)}}"
                                                target="_blank">Ver Arquivo</a>
                                         </div>
                                     </div>
