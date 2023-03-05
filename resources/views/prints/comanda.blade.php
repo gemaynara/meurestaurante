@@ -115,7 +115,8 @@
 
         <tr class="sup">
             <td colspan="3" align="center">
-                {{\App\Helpers\Util::BaseUrl()}}
+                Encantado Burguer - 2023
+{{--                {{\App\Helpers\Util::BaseUrl()}}--}}
             </td>
         </tr>
     </tfoot>
